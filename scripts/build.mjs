@@ -1,18 +1,25 @@
 /**
- * Generate the GitHub profile SVGs (hero + workbench) for light and dark themes.
+ * Generate the borderless GitHub Profile Gallery Frontispiece SVGs
+ * (`gallery-light.svg` & `gallery-dark.svg`) for github.com/sup-lh.
  *
- * Radical Subtraction edition:
- *   - Hero (1200x440):      Strict 0px Swiss Modernist architecture, monumental Geist Regular 400
- *                           typography, Sapphire atmosphere (dark) / subtle quartz mist (light),
- *                           minimal 4-stage execution loop with inset 2px filament.
- *   - Workbench (1200x560): Quiet Precision V4 — 80% pure open Swiss hairline canvas + 20% single
- *                           stationary focal vessel (cold quartz beam + stationary 2px metallic
- *                           highlight ridge), zero pill soup, zero redundant metadata.
+ * Visual twin of https://notes.exonflow.com (Monolith Alabaster × Obsidian Editorial):
+ *   - Transparent ground — zero outer border, zero 9-cell grid cages, zero rounded card walls;
+ *     melts seamlessly onto GitHub Light (#FFFFFF), Dark (#0D1117), and Dark Dimmed (#22272E).
+ *   - Real fountain-pen handwritten signature (exact Bezier strokes from LowkiiSignature.tsx),
+ *     always crisp and visible at frame 0 (never hidden behind opacity:0) with signature
+ *     butter (#FFE382) + ember (#FF6B1A) dots.
+ *   - Sculptural Instrument Serif (Roman + Italic) display typography paired with calm
+ *     Staff-Architect positioning, optically flush-left with GitHub Markdown below.
+ *   - True 3D-projected architectural Monolith Prism sculpture with beveled crown, separated
+ *     cantilevered companion plinth, golden-ratio inlaid copper/champagne datum band,
+ *     mathematically occluded dual orbital rings, plumb axis, and two-layer studio contact shadow.
+ *   - Borderless 3-column open proof strip separated only by a single 1px editorial rule.
  *
- * Fonts (SIL OFL): InstrumentSerif-Regular.ttf, InstrumentSerif-Italic.ttf,
- *                  Geist.ttf, GeistMono.ttf, NotoSansSC.ttf.
+ * Fonts (SIL OFL):
+ *   InstrumentSerif-Regular.ttf, InstrumentSerif-Italic.ttf,
+ *   Geist.ttf, GeistMono.ttf, NotoSansSC.ttf
  *
- *   pnpm --dir scripts install
+ * Usage:
  *   node scripts/build.mjs <font-dir> <out-dir>
  */
 import fs from "node:fs";
@@ -68,7 +75,7 @@ function esc(s) {
     .replaceAll('"', "&quot;");
 }
 
-const PROPORTIONAL_PUNCT = new Set(["·", "–", "↔", "→"]);
+const PROPORTIONAL_PUNCT = new Set(["·", "–", "↔", "→", "—"]);
 
 function segmentRuns(str, key, wght) {
   const main = getFont(key, wght);
@@ -234,15 +241,7 @@ function glyphPathD(glyph, sc, ox, oy) {
   return out.join("");
 }
 
-function text(
-  str,
-  key,
-  size,
-  x,
-  y,
-  fill,
-  { wght = 400, tracking = 0, anchor = "start", attrs = "" } = {}
-) {
+function text(str, key, size, x, y, fill, { wght = 400, tracking = 0, anchor = "start", attrs = "" } = {}) {
   if (!str) return "";
   const { items, width } = layoutRuns(str, key, size, wght, tracking);
   let cx = x;
@@ -261,65 +260,6 @@ function text(
   return `<path fill="${fill}"${attrs ? " " + attrs : ""} d="${parts.join("")}"/>`;
 }
 
-// ---------------------------------------------------------------------------
-// 1.45px Geometric AI Symbols (Quiet Precision V4 exact vector recipes)
-// ---------------------------------------------------------------------------
-
-function iconGroup(x, y, size, color, inner) {
-  const s = size / 16;
-  return (
-    `<g transform="translate(${num(x)} ${num(y)}) scale(${num(s)})" ` +
-    `fill="none" stroke="${color}" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">` +
-    inner +
-    `</g>`
-  );
-}
-
-const ICONS = {
-  orderPrism: (x, y, size, color) =>
-    iconGroup(
-      x,
-      y,
-      size,
-      color,
-      `<path d="M8 1.75 13.75 5v6L8 14.25 2.25 11V5L8 1.75Z"/>` +
-        `<path d="M8 1.75V8m0 0 5.75 3M8 8 2.25 11" opacity=".55"/>` +
-        `<circle cx="8" cy="8" r="1.65" fill="${color}" stroke="none"/>`
-    ),
-  causalSplit: (x, y, size, color) =>
-    iconGroup(
-      x,
-      y,
-      size,
-      color,
-      `<path d="M8 2.25v11.5" opacity=".5"/>` +
-        `<path d="M8 5.25h4.75M8 8.25H3.5M8 11.25h3.25"/>` +
-        `<circle cx="12.75" cy="5.25" r="1.15" fill="${color}" stroke="none"/>` +
-        `<circle cx="3.5" cy="8.25" r="1.15" fill="${color}" stroke="none"/>`
-    ),
-  anomalyBeacon: (x, y, size, color) =>
-    iconGroup(
-      x,
-      y,
-      size,
-      color,
-      `<path d="M8 2 14 8l-6 6-6-6 6-6Z"/>` +
-        `<circle cx="8" cy="8" r="1.5" fill="${color}" stroke="none"/>`
-    ),
-};
-
-function hline(x1, x2, y, color) {
-  return `<line x1="${num(x1)}" y1="${num(y + 0.5)}" x2="${num(x2)}" y2="${num(y + 0.5)}" stroke="${color}" stroke-width="1" shape-rendering="crispEdges"/>`;
-}
-
-function vline(x, y1, y2, color) {
-  return `<line x1="${num(x + 0.5)}" y1="${num(y1)}" x2="${num(x + 0.5)}" y2="${num(y2)}" stroke="${color}" stroke-width="1" shape-rendering="crispEdges"/>`;
-}
-
-function checkMark(x, y, color, cls = "") {
-  return `<path${cls ? ` class="${cls}"` : ""} d="M${num(x)} ${num(y)} l3.6 3.6 l7.2 -7.8" fill="none" stroke="${color}" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter"/>`;
-}
-
 function wrapSvg(w, h, title, body, css = "") {
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" ` +
@@ -331,446 +271,571 @@ function wrapSvg(w, h, title, body, css = "") {
 }
 
 // ---------------------------------------------------------------------------
-// Independent Light & Dark Theme Calibration
+// Lowkii's Exact Handwritten Fountain-Pen Signature (from LowkiiSignature.tsx)
+// Rendered permanently visible (zero opacity:0 trap in <img>-sandboxed SVGs!)
+// ---------------------------------------------------------------------------
+
+const SIGNATURE_STROKES = [
+  "M 25 9 C 22 21, 17 34, 14 44 C 21 44.5, 31 43.5, 41 41.5",
+  "M 61 27 C 56 23, 46 26, 45 35 C 44 43, 52 46, 59 42 C 65 38, 66 29, 59 26",
+  "M 71 27 C 72 35, 74 42, 77 43 C 80 43, 84 35, 86 28 C 87 35, 90 42, 94 43 C 98 43, 102 34, 105 26",
+  "M 118 10 C 116 21, 114 33, 113 44",
+  "M 131 24 C 125 28, 119 32, 115 35 C 121 36, 127 40, 134 44",
+  "M 145 27 C 144 33, 143 39, 143 44",
+  "M 160 27 C 159 33, 158 39, 159 44 C 161 44.5, 165 43.5, 170 41",
+];
+
+function renderSignature(x, y, scale, t) {
+  // Shift internal viewBox origin by -14 on x so the 'L' left stroke sits optically flush at x
+  const strokes = SIGNATURE_STROKES.map((d) => `<path d="${d}"/>`).join("");
+  return (
+    `<g transform="translate(${num(x - 14 * scale)} ${num(y)}) scale(${num(scale)})" fill="none">` +
+    `<g stroke="${t.ink}" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round">${strokes}</g>` +
+    `<circle cx="146.5" cy="17.5" r="2.9" fill="#FFE382" stroke="${t.ink}" stroke-width="1.35"/>` +
+    `<circle cx="162" cy="17.5" r="2.75" fill="#FF6B1A"/>` +
+    `</g>`
+  );
+}
+
+// ---------------------------------------------------------------------------
+// True 3D Projection Helpers for the Suspended Architectural Monolith Prism
+// ---------------------------------------------------------------------------
+
+function rotX([x, y, z], a) {
+  const c = Math.cos(a);
+  const s = Math.sin(a);
+  return [x, y * c - z * s, y * s + z * c];
+}
+function rotY([x, y, z], a) {
+  const c = Math.cos(a);
+  const s = Math.sin(a);
+  return [x * c + z * s, y, -x * s + z * c];
+}
+function rotZ([x, y, z], a) {
+  const c = Math.cos(a);
+  const s = Math.sin(a);
+  return [x * c - y * s, x * s + y * c, z];
+}
+
+function makeProjector(cx, cy, camDist = 960) {
+  return ([x, y, z]) => {
+    const k = camDist / (camDist - z);
+    return [cx + x * k, cy - y * k, z];
+  };
+}
+
+function polyPath(pts) {
+  return pts.map(([x, y], i) => `${i === 0 ? "M" : "L"}${num(x)} ${num(y)}`).join("") + "Z";
+}
+
+function openPath(pts) {
+  return pts.map(([x, y], i) => `${i === 0 ? "M" : "L"}${num(x)} ${num(y)}`).join("");
+}
+
+/**
+ * Ray-casting 2D point-in-polygon check so orbital arcs behind the monolith's
+ * true projected 2D silhouette never peek through an edge, and front arcs wrap cleanly!
+ */
+function pointInPoly(px, py, poly) {
+  let inside = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const xi = poly[i][0];
+    const yi = poly[i][1];
+    const xj = poly[j][0];
+    const yj = poly[j][1];
+    const intersect = yi > py !== yj > py && px < ((xj - xi) * (py - yi)) / (yj - yi + 1e-9) + xi;
+    if (intersect) inside = !inside;
+  }
+  return inside;
+}
+
+function buildMonolithSculpture(cx, cy, t) {
+  const proj = makeProjector(cx, cy, 980);
+  const DEG = Math.PI / 180;
+
+  // Calm architectural three-quarter elevation
+  const transformMonolith = (pt) => {
+    let p = rotY(pt, -32 * DEG);
+    p = rotX(p, 15 * DEG);
+    p = rotZ(p, -5 * DEG);
+    return p;
+  };
+
+  function buildSlab(hw, hh, hd, bevel = 5, offset = [0, 0, 0]) {
+    const [ox, oy, oz] = offset;
+    const p3 = (x, y, z) => proj(transformMonolith([x + ox, y + oy, z + oz]));
+
+    const bFL = p3(-hw, -hh, hd);
+    const bFR = p3(hw, -hh, hd);
+    const bBR = p3(hw, -hh, -hd);
+    const bBL = p3(-hw, -hh, -hd);
+
+    const tFL = p3(-hw, hh - bevel, hd);
+    const tFR = p3(hw, hh - bevel, hd);
+    const tBR = p3(hw, hh - bevel, -hd);
+    const tBL = p3(-hw, hh - bevel, -hd);
+
+    const cFL = p3(-(hw - bevel), hh, hd - bevel);
+    const cFR = p3(hw - bevel, hh, hd - bevel);
+    const cBR = p3(hw - bevel, hh, -(hd - bevel));
+    const cBL = p3(-(hw - bevel), hh, -(hd - bevel));
+
+    const silhouette = [bFL, bFR, bBR, tBR, cBR, cBL, tBL, tFL];
+    return { bFL, bFR, bBR, bBL, tFL, tFR, tBR, tBL, cFL, cFR, cBR, cBL, p3, silhouette };
+  }
+
+  // Primary tall architectural monolith (W=96, H=214, D=58)
+  const main = buildSlab(48, 107, 29, 4.5, [4, 10, 0]);
+  // Cleanly separated floating base plinth wafer beneath the monolith (with genuine daylight gap!)
+  const baseWafer = buildSlab(48, 9, 29, 2.2, [4, -118, 0]);
+
+  // Sample a 3D orbital ring with exact front/back splitting against monolith occlusion
+  function sampleOrbitRing(radius, tiltXDeg, tiltYDeg, tiltZDeg, steps = 200) {
+    const pts = [];
+    for (let i = 0; i <= steps; i++) {
+      const a = (i / steps) * Math.PI * 2;
+      let p = [Math.cos(a) * radius, 0, Math.sin(a) * radius];
+      p = rotX(p, tiltXDeg * DEG);
+      p = rotY(p, tiltYDeg * DEG);
+      p = rotZ(p, tiltZDeg * DEG);
+      pts.push(proj([p[0] + 4, p[1] + 12, p[2]]));
+    }
+
+    // Classify each sample point: hidden behind monolith if z < 26 AND inside monolith silhouette
+    // Otherwise visible (front segments have z >= 0, back visible segments have z < 0 outside silhouette)
+    const backSegs = [];
+    const frontSegs = [];
+    let cur = [];
+    let curKind = null;
+
+    const classify = (pt) => {
+      if (pt[2] < 24 && (pointInPoly(pt[0], pt[1], main.silhouette) || pointInPoly(pt[0], pt[1], baseWafer.silhouette))) {
+        return "hidden";
+      }
+      return pt[2] >= 0 ? "front" : "back";
+    };
+
+    for (let i = 0; i < pts.length; i++) {
+      const k = classify(pts[i]);
+      if (k !== curKind) {
+        if (cur.length > 1) {
+          if (curKind === "front") frontSegs.push(cur);
+          else if (curKind === "back") backSegs.push(cur);
+        }
+        cur = k === "hidden" ? [] : [pts[i]];
+        curKind = k;
+      } else if (k !== "hidden") {
+        cur.push(pts[i]);
+      }
+    }
+    if (cur.length > 1) {
+      if (curKind === "front") frontSegs.push(cur);
+      else if (curKind === "back") backSegs.push(cur);
+    }
+
+    const pointAtDeg = (deg) => {
+      const a = deg * DEG;
+      let p = [Math.cos(a) * radius, 0, Math.sin(a) * radius];
+      p = rotX(p, tiltXDeg * DEG);
+      p = rotY(p, tiltYDeg * DEG);
+      p = rotZ(p, tiltZDeg * DEG);
+      return proj([p[0] + 4, p[1] + 12, p[2]]);
+    };
+
+    return { backSegs, frontSegs, pointAtDeg };
+  }
+
+  // Primary meridian orbit (graceful architectural ellipse)
+  const orbit1 = sampleOrbitRing(162, 23, 14, -21);
+  // Secondary counter-inclined delicate hair-ring
+  const orbit2 = sampleOrbitRing(130, -17, -12, 23);
+
+  // Golden-ratio inlaid copper/champagne datum band wrapping front + right flank seamlessly
+  const bandY1 = 27;
+  const bandY2 = 22.8;
+  const bandFront = [
+    main.p3(-48, bandY1, 29),
+    main.p3(48, bandY1, 29),
+    main.p3(48, bandY2, 29),
+    main.p3(-48, bandY2, 29),
+  ];
+  const bandRight = [
+    main.p3(48, bandY1, 29),
+    main.p3(48, bandY1, -29),
+    main.p3(48, bandY2, -29),
+    main.p3(48, bandY2, 29),
+  ];
+
+  // Architectural hairline fluting grooves on front stone face (subtle precision craftsmanship)
+  const g1A = main.p3(-20, 96, 29.1);
+  const g1B = main.p3(-20, 31, 29.1);
+  const g2A = main.p3(20, 18, 29.1);
+  const g2B = main.p3(20, -98, 29.1);
+
+  // Precision orbital nodes
+  const bead1 = orbit1.pointAtDeg(34);
+  const bead2 = orbit1.pointAtDeg(156);
+  const bead3 = orbit2.pointAtDeg(58);
+
+  const out = [];
+
+  // 1. Soft feathered atmospheric gallery halo behind sculpture
+  out.push(`<ellipse cx="${num(cx + 4)}" cy="${num(cy - 2)}" rx="216" ry="172" fill="url(#sculpture-halo)"/>`);
+
+  // 2. Vertical architectural plumb axis (fades cleanly at both ends)
+  out.push(
+    `<line x1="${num(cx + 4)}" y1="${num(cy - 178)}" x2="${num(cx + 4)}" y2="${num(cy + 178)}" ` +
+      `stroke="url(#plumb-grad)" stroke-width="0.8"/>`
+  );
+
+  // 3. Classic DDB Dual-Layer Studio Contact Shadow
+  const shadowY = cy + 162;
+  out.push(
+    `<g class="shadow-breath">` +
+      `<ellipse cx="${num(cx + 2)}" cy="${num(shadowY)}" rx="108" ry="15" fill="url(#shadow-wide)"/>` +
+      `<ellipse cx="${num(cx + 2)}" cy="${num(shadowY)}" rx="48" ry="6.5" fill="url(#shadow-core)"/>` +
+      `</g>`
+  );
+
+  // 4. BACK ARCS of orbital rings (outside monolith silhouette — zero bleed-through!)
+  out.push(`<g fill="none" stroke-linecap="round">`);
+  for (const seg of orbit2.backSegs) {
+    out.push(`<path d="${openPath(seg)}" stroke="${t.orbitSoft}" stroke-width="0.8" stroke-dasharray="2.5 5"/>`);
+  }
+  for (const seg of orbit1.backSegs) {
+    out.push(`<path d="${openPath(seg)}" stroke="${t.orbitBack}" stroke-width="0.9"/>`);
+  }
+  out.push(`</g>`);
+
+  // 5. SUSPENDED MONOLITH ASSEMBLY (whisper-quiet levitation)
+  out.push(`<g class="monolith-float">`);
+
+  // 5a. Floating Base Plinth Wafer (separated by crisp architectural air gap beneath primary slab!)
+  out.push(`<g>`);
+  out.push(`<path d="${polyPath([baseWafer.bFL, baseWafer.bFR, baseWafer.tFR, baseWafer.tFL])}" fill="url(#sub-front)"/>`);
+  out.push(`<path d="${polyPath([baseWafer.bFR, baseWafer.bBR, baseWafer.tBR, baseWafer.tFR])}" fill="url(#sub-side)"/>`);
+  out.push(`<path d="${polyPath([baseWafer.tFL, baseWafer.tFR, baseWafer.cFR, baseWafer.cFL])}" fill="${t.monolithBevelFront}"/>`);
+  out.push(`<path d="${polyPath([baseWafer.tFR, baseWafer.tBR, baseWafer.cBR, baseWafer.cFR])}" fill="${t.monolithBevelSide}"/>`);
+  out.push(`<path d="${polyPath([baseWafer.cFL, baseWafer.cFR, baseWafer.cBR, baseWafer.cBL])}" fill="url(#mono-top)"/>`);
+  out.push(
+    `<line x1="${num(baseWafer.tFR[0])}" y1="${num(baseWafer.tFR[1])}" x2="${num(baseWafer.bFR[0])}" y2="${num(baseWafer.bFR[1])}" ` +
+      `stroke="${t.monolithHighlight}" stroke-width="0.8"/>`
+  );
+  out.push(
+    `<path d="${polyPath(baseWafer.silhouette)}" fill="none" stroke="${t.monolithEdge}" stroke-width="0.75" stroke-linejoin="round"/>`
+  );
+  out.push(`</g>`);
+
+  // 5b. Primary Tall Monolith Slab
+  out.push(`<g>`);
+  out.push(`<path d="${polyPath([main.bFL, main.bFR, main.tFR, main.tFL])}" fill="url(#mono-front)"/>`);
+  out.push(`<path d="${polyPath([main.bFR, main.bBR, main.tBR, main.tFR])}" fill="url(#mono-side)"/>`);
+  out.push(`<path d="${polyPath([main.tFL, main.tFR, main.cFR, main.cFL])}" fill="${t.monolithBevelFront}"/>`);
+  out.push(`<path d="${polyPath([main.tFR, main.tBR, main.cBR, main.cFR])}" fill="${t.monolithBevelSide}"/>`);
+  out.push(`<path d="${polyPath([main.cFL, main.cFR, main.cBR, main.cBL])}" fill="url(#mono-top)"/>`);
+
+  // Precision hairline vertical fluting
+  out.push(
+    `<line x1="${num(g1A[0])}" y1="${num(g1A[1])}" x2="${num(g1B[0])}" y2="${num(g1B[1])}" stroke="${t.monolithHairline}" stroke-width="0.85"/>` +
+      `<line x1="${num(g2A[0])}" y1="${num(g2A[1])}" x2="${num(g2B[0])}" y2="${num(g2B[1])}" stroke="${t.monolithHairline}" stroke-width="0.85"/>`
+  );
+
+  // Golden-ratio copper / champagne horizontal datum inlay
+  out.push(`<path d="${polyPath(bandFront)}" fill="${t.accent}"/>`);
+  out.push(`<path d="${polyPath(bandRight)}" fill="${t.accentDeep}"/>`);
+
+  // Specular architectural arris (vertical corner ridge + sunlit crown edge)
+  out.push(
+    `<line x1="${num(main.tFR[0])}" y1="${num(main.tFR[1])}" x2="${num(main.bFR[0])}" y2="${num(main.bFR[1])}" ` +
+      `stroke="${t.monolithHighlight}" stroke-width="1.05"/>` +
+      `<path d="${openPath([main.tFL, main.tFR, main.tBR])}" fill="none" stroke="${t.monolithHighlight}" stroke-width="0.85" opacity="0.88"/>` +
+      `<path d="${openPath([main.cFL, main.cFR, main.cBR])}" fill="none" stroke="${t.monolithCrownRim}" stroke-width="0.85" opacity="0.72"/>`
+  );
+
+  // Crisp silhouette outline
+  out.push(
+    `<path d="${polyPath(main.silhouette)}" fill="none" stroke="${t.monolithEdge}" stroke-width="0.8" stroke-linejoin="round"/>`
+  );
+  out.push(`</g>`);
+
+  out.push(`</g>`); // end .monolith-float
+
+  // 6. FRONT ARCS of orbital rings (passing cleanly in front of the monolith)
+  out.push(`<g fill="none" stroke-linecap="round">`);
+  for (const seg of orbit2.frontSegs) {
+    out.push(`<path d="${openPath(seg)}" stroke="${t.orbitSoftFront}" stroke-width="0.8"/>`);
+  }
+  for (const seg of orbit1.frontSegs) {
+    out.push(`<path d="${openPath(seg)}" stroke="${t.orbitFront}" stroke-width="1.1"/>`);
+  }
+  out.push(`</g>`);
+
+  // 7. Precision Orbital Nodes
+  out.push(
+    `<circle cx="${num(bead1[0])}" cy="${num(bead1[1])}" r="8" fill="${t.accent}" opacity="0.18" class="pulse"/>` +
+      `<circle cx="${num(bead1[0])}" cy="${num(bead1[1])}" r="3.4" fill="${t.accent}"/>` +
+      `<circle cx="${num(bead2[0])}" cy="${num(bead2[1])}" r="2.3" fill="${t.ink}" opacity="0.58"/>` +
+      `<circle cx="${num(bead3[0])}" cy="${num(bead3[1])}" r="2.0" fill="${t.muted}" opacity="0.65"/>`
+  );
+
+  return out.join("");
+}
+
+// ---------------------------------------------------------------------------
+// Calibrated Light (Sunlit Travertine Gallery) & Dark (Brushed Obsidian Gallery)
 // ---------------------------------------------------------------------------
 
 const THEMES = {
   light: {
     mode: "light",
-    heroBg: "#ffffff",
-    canvas: "#ffffff",
-    subtle: "#f8fafc",
-    rowActive: "#f6f8fb",
-    rule: "#e4e9f0",
-    ruleSoft: "#edf1f6",
-    borderStrong: "#cbd5e1",
-    checkIdle: "#d4dce6",
-    ink: "#090e18",
-    body: "#1e293b",
-    muted: "#64748b",
-    faint: "#94a3b8",
-    accent: "#2563eb",
-    accentSoft: "#2563eb0c",
-    liveDot: "#0d9488",
-    infoDot: "#2563eb",
-    gridLine: "rgba(9,14,24,0.028)",
-    atmoA: "#dce7fa",
-    atmoB: "#eff6ff",
-    ridgeStops: ["#090e18", "#1e40af", "#2563eb", "#1e40af", "#090e18"],
-    vesselFill: "#ffffff",
-    vesselShadow: "rgba(9,14,24,0.075)",
-    vesselShadowSm: "rgba(9,14,24,0.025)",
-    filament: "#090e18",
+    ink: "#141413",
+    body: "#423F3A",
+    muted: "#6B665D",
+    faint: "#8E887E",
+    rule: "#E3DCD1",
+    accent: "#C8552E",
+    accentDeep: "#983C1C",
+    haloColor: "#DBC2A2",
+    haloOpacity: "0.26",
+    plumbColor: "#141413",
+    shadowCore: "rgba(20, 18, 15, 0.22)",
+    shadowWide: "rgba(20, 18, 15, 0.09)",
+    // Sunlit limestone / travertine monolith — unmistakable sculpted volume on white
+    monoFrontA: "#F4EFE7",
+    monoFrontB: "#E2D9CB",
+    monoSideA: "#CCC0AE",
+    monoSideB: "#B3A590",
+    monoTopA: "#FCFBF8",
+    monoTopB: "#EDE6DA",
+    subFrontA: "#ECE6DC",
+    subFrontB: "#DBD1C1",
+    subSideA: "#C5B8A5",
+    subSideB: "#AC9E88",
+    monolithBevelFront: "#F7F3EC",
+    monolithBevelSide: "#D8CEBE",
+    monolithHighlight: "rgba(255, 255, 255, 0.94)",
+    monolithCrownRim: "rgba(200, 85, 46, 0.24)",
+    monolithHairline: "rgba(20, 20, 19, 0.16)",
+    monolithEdge: "rgba(20, 20, 19, 0.28)",
+    orbitBack: "rgba(20, 20, 19, 0.16)",
+    orbitFront: "rgba(20, 20, 19, 0.46)",
+    orbitSoft: "rgba(200, 85, 46, 0.22)",
+    orbitSoftFront: "rgba(200, 85, 46, 0.40)",
   },
   dark: {
     mode: "dark",
-    heroBg: "#020801",
-    canvas: "#080b0e",
-    subtle: "#10161e",
-    rowActive: "#0e151d",
-    rule: "#232c36",
-    ruleSoft: "#171f28",
-    borderStrong: "#2f3d4d",
-    checkIdle: "#344254",
-    ink: "#f8fafc",
-    body: "#cbd5e1",
-    muted: "#8494a7",
-    faint: "#58687c",
-    accent: "#a2fa8e",
-    accentSoft: "rgba(162,250,142,0.07)",
-    liveDot: "#a2fa8e",
-    infoDot: "#38bdf8",
-    gridLine: "rgba(255,255,255,0.036)",
-    atmoA: "#0042ac",
-    atmoB: "#001a6a",
-    atmoC: "#168ae2",
-    ridgeStops: ["#10161e", "#0042ac", "#168ae2", "#a2fa8e", "#168ae2", "#10161e"],
-    vesselFill: "#0c1117",
-    vesselShadow: "rgba(0,0,0,0.46)",
-    vesselShadowSm: "rgba(0,0,0,0.20)",
-    filament: "#a2fa8e",
+    ink: "#F4EFE6",
+    body: "#C6BFB3",
+    muted: "#968F84",
+    faint: "#787268",
+    rule: "#2A2F37",
+    accent: "#DFB27C",
+    accentDeep: "#A67C4C",
+    haloColor: "#DFB27C",
+    haloOpacity: "0.16",
+    plumbColor: "#F4EFE6",
+    shadowCore: "rgba(0, 0, 0, 0.62)",
+    shadowWide: "rgba(0, 0, 0, 0.26)",
+    // Brushed obsidian & architectural bronze — crisp separation on both #0D1117 and #22272E
+    monoFrontA: "#39342F",
+    monoFrontB: "#221F1D",
+    monoSideA: "#1C1A18",
+    monoSideB: "#111010",
+    monoTopA: "#4E4740",
+    monoTopB: "#342F2B",
+    subFrontA: "#2E2A26",
+    subFrontB: "#1E1C1A",
+    subSideA: "#171514",
+    subSideB: "#0F0E0E",
+    monolithBevelFront: "#49423B",
+    monolithBevelSide: "#2C2824",
+    monolithHighlight: "rgba(244, 239, 230, 0.34)",
+    monolithCrownRim: "rgba(223, 178, 124, 0.45)",
+    monolithHairline: "rgba(244, 239, 230, 0.13)",
+    monolithEdge: "rgba(244, 239, 230, 0.26)",
+    orbitBack: "rgba(244, 239, 230, 0.15)",
+    orbitFront: "rgba(244, 239, 230, 0.42)",
+    orbitSoft: "rgba(223, 178, 124, 0.22)",
+    orbitSoftFront: "rgba(223, 178, 124, 0.42)",
   },
 };
 
-const W = 1200;
-
 // ---------------------------------------------------------------------------
-// Minimal High-Signal Content (Zero Repetition, Day-30 Pruned)
+// Verified Proof Anchors (Aligned 1:1 with notes.exonflow.com & /llms)
 // ---------------------------------------------------------------------------
 
-const PIPELINE = [
-  ["01", "感知", "BLE · 飞书 · 电商"],
-  ["02", "归因", "因子拆解 · LLM · Whisper"],
-  ["03", "执行", "Agent · Skills · Win32"],
-  ["04", "交付", "经营工作台 · 原生工具"],
-];
-
-const SHIPPED = [
+const PROOFS = [
   {
-    name: "airdrop-win",
-    note: "Windows ↔ Apple 局域网隔空传",
-    spec: "Go · ~9 MB",
-    status: "live",
-    active: true,
+    idx: "01  ·  TEAM & SCALE",
+    num: "142",
+    unit: "家企业",
+    detail: "1→9 人梯队 · 866 万 ARR · NDR 106.65%",
   },
   {
-    name: "beanbridge",
-    note: "D3200 蓝牙纯内存语音路由",
-    spec: "Swift · BLE",
-    status: "live",
-    active: false,
+    idx: "02  ·  COMMERCIAL SAAS",
+    num: "5",
+    unit: "站商用矩阵",
+    detail: "知墨架构部 · 15,000+ 用户 · 月 GMV 20W+",
   },
   {
-    name: "salesup",
-    note: "销售新人培养与复盘系统",
-    spec: "React · Nest",
-    status: "info",
-    active: false,
+    idx: "03  ·  SYSTEMS & REEL",
+    num: "10",
+    unit: "支实拍案例",
+    detail: "5 套独立系统 · 1 套工程工具链 · 持续更新",
   },
 ];
 
-const PILLARS = [
-  {
-    idx: "02",
-    tag: "经营工作台",
-    title: "可溯源归因与闭环",
-    desc: "异常检测、因子拆解与人机拍板。",
-    spec: "GO · REACT · PGVECTOR",
-  },
-  {
-    idx: "03",
-    tag: "原生工具",
-    title: "零依赖跨端器物",
-    desc: "macOS 蓝牙转写与 Win32 局域网互传。",
-    spec: "SWIFT · WIN32 · WHISPER.CPP",
-  },
-  {
-    idx: "04",
-    tag: "Agent 工程",
-    title: "让模型操作真实软件",
-    desc: "桌面智能体、Skills 与视频流水线。",
-    spec: "MCP · PLAYWRIGHT · FFMPEG",
-  },
-];
-
-const TIMELINE = [
-  ["2021", "Java 起步"],
-  ["2022", "校园小程序"],
-  ["2024", "政企系统"],
-  ["2025", "AI 创作平台"],
-  ["2026", "AI 工作台 · 原生工具"],
-];
-
 // ---------------------------------------------------------------------------
-// SVG 1: Hero (1200 x 436 — Airy 0px Swiss Modernist Architecture)
+// Build Unified Borderless Gallery Frontispiece (1200 x 636)
 // ---------------------------------------------------------------------------
 
-function buildHero(t) {
-  const H = 436;
-  const topH = 46;
-  const splitX = 788;
+function buildGallery(t) {
+  const W = 1200;
+  const H = 636;
+  const padL = 2; // Optically flush with GitHub Markdown left column!
+  const padR = 1198;
   const p = [];
-
-  const atmoDefs =
-    t.mode === "dark"
-      ? `<radialGradient id="atmo1" cx="76%" cy="22%" r="58%">` +
-        `<stop offset="0%" stop-color="${t.atmoA}" stop-opacity="0.46"/>` +
-        `<stop offset="54%" stop-color="${t.atmoB}" stop-opacity="0.22"/>` +
-        `<stop offset="100%" stop-color="${t.heroBg}" stop-opacity="0"/>` +
-        `</radialGradient>` +
-        `<radialGradient id="atmo2" cx="95%" cy="8%" r="36%">` +
-        `<stop offset="0%" stop-color="${t.atmoC}" stop-opacity="0.22"/>` +
-        `<stop offset="100%" stop-color="${t.heroBg}" stop-opacity="0"/>` +
-        `</radialGradient>`
-      : `<radialGradient id="atmo1" cx="84%" cy="16%" r="52%">` +
-        `<stop offset="0%" stop-color="${t.atmoA}" stop-opacity="0.44"/>` +
-        `<stop offset="56%" stop-color="${t.atmoB}" stop-opacity="0.20"/>` +
-        `<stop offset="100%" stop-color="${t.heroBg}" stop-opacity="0"/>` +
-        `</radialGradient>`;
 
   p.push(
     `<defs>` +
-      `<pattern id="tech-grid" width="48" height="48" patternUnits="userSpaceOnUse">` +
-      `<path d="M48 0H0V48" fill="none" stroke="${t.gridLine}" stroke-width="1"/>` +
-      `</pattern>` +
-      atmoDefs +
-      `<clipPath id="stage-clip"><rect x="1" y="${topH + 1}" width="${W - 2}" height="${H - topH - 2}"/></clipPath>` +
+      `<radialGradient id="sculpture-halo" cx="50%" cy="50%" r="50%">` +
+      `<stop offset="0%" stop-color="${t.haloColor}" stop-opacity="${t.haloOpacity}"/>` +
+      `<stop offset="62%" stop-color="${t.haloColor}" stop-opacity="${num(Number(t.haloOpacity) * 0.24)}"/>` +
+      `<stop offset="100%" stop-color="${t.haloColor}" stop-opacity="0"/>` +
+      `</radialGradient>` +
+      `<linearGradient id="plumb-grad" x1="0%" y1="0%" x2="0%" y2="100%">` +
+      `<stop offset="0%" stop-color="${t.plumbColor}" stop-opacity="0"/>` +
+      `<stop offset="20%" stop-color="${t.plumbColor}" stop-opacity="0.16"/>` +
+      `<stop offset="80%" stop-color="${t.plumbColor}" stop-opacity="0.16"/>` +
+      `<stop offset="100%" stop-color="${t.plumbColor}" stop-opacity="0"/>` +
+      `</linearGradient>` +
+      `<radialGradient id="shadow-wide" cx="50%" cy="50%" r="50%">` +
+      `<stop offset="0%" stop-color="${t.shadowWide}"/>` +
+      `<stop offset="100%" stop-color="${t.shadowWide}" stop-opacity="0"/>` +
+      `</radialGradient>` +
+      `<radialGradient id="shadow-core" cx="50%" cy="50%" r="50%">` +
+      `<stop offset="0%" stop-color="${t.shadowCore}"/>` +
+      `<stop offset="100%" stop-color="${t.shadowCore}" stop-opacity="0"/>` +
+      `</radialGradient>` +
+      `<linearGradient id="mono-front" x1="15%" y1="0%" x2="85%" y2="100%">` +
+      `<stop offset="0%" stop-color="${t.monoFrontA}"/>` +
+      `<stop offset="100%" stop-color="${t.monoFrontB}"/>` +
+      `</linearGradient>` +
+      `<linearGradient id="mono-side" x1="0%" y1="0%" x2="100%" y2="100%">` +
+      `<stop offset="0%" stop-color="${t.monoSideA}"/>` +
+      `<stop offset="100%" stop-color="${t.monoSideB}"/>` +
+      `</linearGradient>` +
+      `<linearGradient id="mono-top" x1="0%" y1="0%" x2="100%" y2="100%">` +
+      `<stop offset="0%" stop-color="${t.monoTopA}"/>` +
+      `<stop offset="100%" stop-color="${t.monoTopB}"/>` +
+      `</linearGradient>` +
+      `<linearGradient id="sub-front" x1="0%" y1="0%" x2="100%" y2="100%">` +
+      `<stop offset="0%" stop-color="${t.subFrontA}"/>` +
+      `<stop offset="100%" stop-color="${t.subFrontB}"/>` +
+      `</linearGradient>` +
+      `<linearGradient id="sub-side" x1="0%" y1="0%" x2="100%" y2="100%">` +
+      `<stop offset="0%" stop-color="${t.subSideA}"/>` +
+      `<stop offset="100%" stop-color="${t.subSideB}"/>` +
+      `</linearGradient>` +
       `</defs>`
   );
 
-  // Outer 0px crisp architectural frame
-  p.push(`<rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" fill="${t.heroBg}" stroke="${t.rule}" stroke-width="1" shape-rendering="crispEdges"/>`);
-  p.push(`<g clip-path="url(#stage-clip)">`);
-  p.push(`<rect x="1" y="${topH + 1}" width="${W - 2}" height="${H - topH - 2}" fill="url(#atmo1)"/>`);
-  if (t.mode === "dark") {
-    p.push(`<rect x="1" y="${topH + 1}" width="${W - 2}" height="${H - topH - 2}" fill="url(#atmo2)"/>`);
-  }
-  p.push(`<rect x="1" y="${topH + 1}" width="${W - 2}" height="${H - topH - 2}" fill="url(#tech-grid)"/>`);
-  p.push(`</g>`);
+  // =========================================================================
+  // 1. TOP EDITORIAL COLOPHON (Handwritten Lowkii Signature + Quiet Edition Stamp)
+  // =========================================================================
+  p.push(renderSignature(padL, 6, 0.76, t));
 
-  // Shared 1px structural rails
-  p.push(hline(1, W - 1, topH, t.rule));
-  p.push(vline(splitX, topH + 1, H - 1, t.rule));
+  const colophon = "SHENZHEN  ·  MONOGRAPH 2026";
+  const colW = measure(colophon, "mono", 12, 500, 2.0);
+  p.push(`<circle cx="${num(padR - colW - 16)}" cy="27" r="3" fill="${t.accent}" class="pulse"/>`);
+  p.push(text(colophon, "mono", 12, padR, 31, t.muted, { wght: 500, tracking: 2.0, anchor: "end" }));
 
-  // ---- Top Architectural Rail (Ultra-quiet)
-  p.push(ICONS.orderPrism(36, 15, 16, t.ink));
-  p.push(text("LOWKII", "mono", 12.5, 62, 27.5, t.ink, { wght: 600, tracking: 2.2 }));
+  // =========================================================================
+  // 2. RIGHT SCULPTURAL CENTERPIECE (Suspended Architectural Monolith Prism)
+  // =========================================================================
+  p.push(buildMonolithSculpture(988, 240, t));
 
-  const est = "EST. 2021";
-  const estW = measure(est, "mono", 11.5, 500, 1.8);
-  p.push(`<circle cx="${num(W - 36 - estW - 12)}" cy="23" r="3" fill="${t.liveDot}" class="pulse"/>`);
-  p.push(text(est, "mono", 11.5, W - 36, 27.5, t.muted, { wght: 500, tracking: 1.8, anchor: "end" }));
-
-  // ---- Left Stage (x = 0..788): Monumental Instrument Serif (Roman + Italic) + Generous Whitespace
-  const wmSize = 186;
-  const wmX = 34;
-  const wmY = 238;
-  const wLow = measure("Low", "serif", wmSize, 400, -3.2);
-  const kiiX = wmX + wLow - 2;
-  const wKii = measure("kii", "serif-i", wmSize, 400, -1.6);
-  p.push(text("Low", "serif", wmSize, wmX, wmY, t.ink, { wght: 400, tracking: -3.2 }));
-  p.push(text("kii", "serif-i", wmSize, kiiX, wmY, t.ink, { wght: 400, tracking: -1.6 }));
-  // Strict 0px surgical accent square
-  p.push(`<rect x="${num(kiiX + wKii + 12)}" y="${num(wmY - 20)}" width="20" height="20" fill="${t.accent}"/>`);
-
-  p.push(text("把 AI 落进真实业务与原生工具。", "cjk", 26, 40, 314, t.ink, { wght: 500, tracking: 0.4 }));
-  p.push(text("Go · TypeScript · Swift · Python · 飞书 · MCP", "mono", 12, 40, 368, t.muted, { wght: 400, tracking: 1.2 }));
-
-  // ---- Right Stage (x = 788..1200): Minimal 4-Step Execution Loop
-  const rx = splitX;
-  const rw = W - rx - 1;
-  const subH = 42;
-  const stageTop = topH + subH;
-  const rowH = (H - stageTop - 1) / 4; // 347 / 4 = 86.75
-
-  p.push(hline(rx + 1, W - 1, stageTop, t.rule));
-  p.push(ICONS.causalSplit(rx + 26, topH + 13.5, 15, t.muted));
-  p.push(text("LOOP", "mono", 11.5, rx + 50, topH + 25.5, t.muted, { wght: 500, tracking: 2 }));
-  p.push(`<circle cx="${W - 36}" cy="${num(topH + 21)}" r="3" fill="${t.liveDot}" class="pulse"/>`);
-
-  // Animated 0px row wash + Quiet Precision inset 2px vertical filament
+  // =========================================================================
+  // 3. LEFT MONUMENTAL EDITORIAL TYPOGRAPHY (Zero boxes, generous whitespace)
+  // =========================================================================
+  const kickerY = 128;
   p.push(
-    `<g class="hl">` +
-      `<rect x="${rx + 1}" y="${num(stageTop + 1)}" width="${rw - 1}" height="${num(rowH - 1)}" fill="${t.accentSoft}"/>` +
-      `<rect x="${rx + 12}" y="${num(stageTop + 22)}" width="2" height="${num(rowH - 44)}" rx="1" fill="${t.filament}"/>` +
-      `</g>`
+    `<line x1="${padL}" y1="${num(kickerY - 6)}" x2="${padL + 20}" y2="${num(kickerY - 6)}" ` +
+      `stroke="${t.accent}" stroke-width="1.6" stroke-linecap="square"/>`
+  );
+  p.push(text("AI 应用架构师 · FDE 团队负责人", "cjk", 17, padL + 30, kickerY, t.accent, { wght: 500, tracking: 0.9 }));
+
+  // Monumental Instrument Serif Roman + Italic Lockup
+  const dispSize = 118;
+  p.push(text("Systems Built", "serif", dispSize, padL - 4, 242, t.ink, { wght: 400, tracking: -2.4 }));
+
+  const line2Y = 346;
+  const wTo = measure("to ", "serif", dispSize, 400, -1.8);
+  const wEndure = measure("Endure", "serif-i", dispSize, 400, -1.8);
+  p.push(text("to ", "serif", dispSize, padL - 2, line2Y, t.ink, { wght: 400, tracking: -1.8 }));
+  p.push(text("Endure", "serif-i", dispSize, padL - 2 + wTo, line2Y, t.ink, { wght: 400, tracking: -1.8 }));
+  p.push(text(".", "serif", dispSize, padL - 2 + wTo + wEndure + 2, line2Y, t.accent, { wght: 400 }));
+
+  // Calm One-Line Positioning (crisp, balanced scale at 832px GitHub display width)
+  const subtitle = "专注企业级 AI 系统落地与商业化架构，既能写进生产，也能沉淀为团队标准。";
+  assertFits(subtitle, "cjk", 18.5, 748, 400, 0.25);
+  p.push(text(subtitle, "cjk", 18.5, padL, 406, t.body, { wght: 400, tracking: 0.25 }));
+
+  // =========================================================================
+  // 4. LOWER BORDERLESS PROOF STRIP (Single 1px hairline — zero boxes!)
+  // =========================================================================
+  const ruleY = 456;
+  p.push(
+    `<line x1="${padL}" y1="${num(ruleY + 0.5)}" x2="${padR}" y2="${num(ruleY + 0.5)}" ` +
+      `stroke="${t.rule}" stroke-width="1" shape-rendering="crispEdges"/>`
   );
 
-  PIPELINE.forEach(([idx, title, detail], i) => {
-    const ry = stageTop + i * rowH;
-    if (i > 0) p.push(hline(rx + 1, W - 1, ry, t.ruleSoft));
-    p.push(text(idx, "mono", 12, rx + 26, ry + 38, t.faint, { wght: 500, tracking: 1 }));
-    p.push(text(idx, "mono", 12, rx + 26, ry + 38, t.accent, { wght: 600, tracking: 1, attrs: `class="n${i}"` }));
-    p.push(text(title, "cjk", 17.5, rx + 62, ry + 39, t.ink, { wght: 500, tracking: 0.4 }));
-    p.push(text(detail, "cjk", 13, rx + 62, ry + 64, t.muted, { wght: 400, tracking: 0.15 }));
-    p.push(checkMark(W - 48, ry + 42, t.checkIdle));
-    p.push(checkMark(W - 48, ry + 42, t.mode === "dark" ? t.accent : t.liveDot, `n${i}`));
+  const colXs = [padL, 412, 822];
+  const colMaxW = 376;
+
+  PROOFS.forEach((item, i) => {
+    const cx = colXs[i];
+    p.push(text(item.idx, "mono", 12, cx, ruleY + 38, t.muted, { wght: 500, tracking: 1.7 }));
+
+    const numW = measure(item.num, "serif", 72, 400, -1.6);
+    const numY = ruleY + 114;
+    p.push(text(item.num, "serif", 72, cx - 2, numY, t.ink, { wght: 400, tracking: -1.6 }));
+    p.push(text(item.unit, "cjk", 16.5, cx + numW + 9, numY - 5, t.accent, { wght: 500, tracking: 0.4 }));
+
+    assertFits(item.detail, "cjk", 15, colMaxW, 400, 0.15);
+    p.push(text(item.detail, "cjk", 15, cx, ruleY + 150, t.body, { wght: 400, tracking: 0.15 }));
   });
 
-  const CYCLE = 8.0;
-  const slot = 100 / 5;
-  const cssParts = [
-    `.pulse{animation:pulse 2.4s ease-in-out infinite}`,
-    `@keyframes pulse{0%,100%{opacity:1}50%{opacity:.28}}`,
-    `.hl{animation:hl ${CYCLE}s cubic-bezier(.22,1,.36,1) infinite}`,
-    `@keyframes hl{` +
-      [0, 1, 2, 3]
-        .map(
-          (i) =>
-            `${num(slot * i)}%,${num(slot * i + slot * 0.78)}%{transform:translateY(${num(rowH * i)}px);opacity:1}`
-        )
-        .join("") +
-      `92%{transform:translateY(${num(rowH * 3)}px);opacity:1}100%{transform:translateY(${num(rowH * 3)}px);opacity:0}}`,
-  ];
-  for (let i = 0; i < 4; i++) {
-    const on = slot * i + slot * 0.45;
-    cssParts.push(
-      `.n${i}{opacity:0;animation:n${i} ${CYCLE}s ease-out infinite}`,
-      `@keyframes n${i}{0%,${num(on - 1)}%{opacity:0}${num(on + 3)}%,92%{opacity:1}100%{opacity:0}}`
-    );
-  }
-  cssParts.push(`@media (prefers-reduced-motion:reduce){*{animation:none!important}.n0,.n1,.n2,.n3{opacity:1}}`);
+  // =========================================================================
+  // 5. RESTRAINED MUSEUM MOTION (CSS Keyframes — Zero JS, Reduced-Motion Safe)
+  // =========================================================================
+  const css = [
+    `.monolith-float{animation:floatCalm 7.6s ease-in-out infinite}`,
+    `@keyframes floatCalm{0%,100%{transform:translateY(0)}50%{transform:translateY(-5.5px)}}`,
+    `.shadow-breath{animation:shadowCalm 7.6s ease-in-out infinite}`,
+    `@keyframes shadowCalm{0%,100%{opacity:1}50%{opacity:.68}}`,
+    `.pulse{animation:pulseCalm 3.2s ease-in-out infinite}`,
+    `@keyframes pulseCalm{0%,100%{opacity:1}50%{opacity:.34}}`,
+    `@media (prefers-reduced-motion:reduce){*{animation:none!important}}`,
+  ].join("");
 
   return wrapSvg(
     W,
     H,
-    "Lowkii — 把 AI 落进真实业务与原生工具。",
+    "Lowkii — AI 应用架构师 · FDE 团队负责人。142 家企业服务与 1→9 人 FDE 梯队，5 站 AI SaaS 商业矩阵，10 支 FDE 实拍案例。",
     p.join(""),
-    cssParts.join("")
+    css
   );
 }
 
 // ---------------------------------------------------------------------------
-// SVG 2: Quiet Precision Workbench (1200 x 564)
-//   80% Open Swiss Hairline Canvas + 20% Single Stationary Focal Vessel
-// ---------------------------------------------------------------------------
-
-function buildWorkbench(t) {
-  const H = 564;
-  const row1H = 264;
-  const row2H = 182; // y = 264 .. 446
-  // row3: y = 446 .. 564 (118px)
-  const split1X = 720;
-  const p = [];
-
-  const ridgeStops = t.ridgeStops
-    .map((c, idx) => `<stop offset="${num((idx / (t.ridgeStops.length - 1)) * 100)}%" stop-color="${c}"/>`)
-    .join("");
-
-  p.push(
-    `<defs>` +
-      `<linearGradient id="metallic-ridge" x1="0%" y1="0%" x2="100%" y2="0%">${ridgeStops}</linearGradient>` +
-      `<filter id="vessel-shadow" x="-6%" y="-8%" width="112%" height="122%">` +
-      `<feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="${t.vesselShadowSm}"/>` +
-      `<feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="${t.vesselShadow}"/>` +
-      `</filter>` +
-      `</defs>`
-  );
-
-  // Continuous 0px Swiss Open-Canvas Sheet
-  p.push(`<rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" fill="${t.canvas}" stroke="${t.rule}" stroke-width="1" shape-rendering="crispEdges"/>`);
-
-  // Master shared 1px rails
-  p.push(hline(1, W - 1, row1H, t.rule));
-  p.push(hline(1, W - 1, row1H + row2H, t.rule));
-  p.push(vline(split1X, 1, row1H, t.rule));
-  p.push(vline(400, row1H + 1, row1H + row2H, t.rule));
-  p.push(vline(800, row1H + 1, row1H + row2H, t.rule));
-
-  // =========================================================================
-  // ROW 1 LEFT (x = 0..720): Monumental 50+ Enterprise AI Delivery Anchor
-  // =========================================================================
-  const nw01 = measure("01", "mono", 12, 600, 1.2);
-  p.push(text("01", "mono", 12, 36, 40, t.accent, { wght: 600, tracking: 1.2 }));
-  p.push(text("企业 AI 落地", "cjk", 13, 36 + nw01 + 10, 40, t.muted, { wght: 500, tracking: 0.8 }));
-
-  // Monumental Instrument Serif "50+"
-  const bigX = 32;
-  const bigY = 174;
-  p.push(text("50", "serif", 132, bigX, bigY, t.ink, { wght: 400, tracking: -2 }));
-  const w50 = measure("50", "serif", 132, 400, -2);
-  p.push(text("+", "serif", 118, bigX + w50 + 2, bigY - 4, t.accent, { wght: 400 }));
-
-  const tx = 238;
-  p.push(text("从需求拆解到上线交付", "cjk", 23, tx, 126, t.ink, { wght: 500, tracking: 0.3 }));
-  p.push(text("覆盖跨境电商、制造、销售与财务团队的经营闭环。", "cjk", 14.5, tx, 162, t.muted, { wght: 400, tracking: 0.2 }));
-
-  // Single quiet bottom strip inside Left cell (ZERO pill chips!)
-  p.push(hline(1, split1X, row1H - 50, t.ruleSoft));
-  const casesLine = "经营驾驶舱  ·  飞书多维表格与审批  ·  可溯源 RAG  ·  AI 视频产线";
-  assertFits(casesLine, "cjk", 13, split1X - 72, 400, 0.2);
-  p.push(text(casesLine, "cjk", 13, 36, row1H - 20, t.muted, { wght: 400, tracking: 0.2 }));
-
-  // =========================================================================
-  // ROW 1 RIGHT (x = 720..1200): THE SINGLE STATIONARY FOCAL VESSEL (20%)
-  //   Real shipped public repositories — 3 clean single-line ledger rows!
-  // =========================================================================
-  const vx = split1X + 24;
-  const vy = 22;
-  const vw = W - split1X - 48; // 432
-  const vh = row1H - 44; // 220
-  const beamH = 40;
-
-  p.push(`<g>`);
-  p.push(
-    `<rect x="${vx}" y="${vy}" width="${vw}" height="${vh}" rx="10" ` +
-      `fill="${t.vesselFill}" stroke="${t.borderStrong}" stroke-width="1" filter="url(#vessel-shadow)"/>`
-  );
-  // Cold Quartz Top Beam
-  p.push(
-    `<path d="M${vx + 10} ${vy + 0.5} H${vx + vw - 10} Q${vx + vw - 0.5} ${vy + 0.5} ${vx + vw - 0.5} ${vy + 10} ` +
-      `V${vy + beamH} H${vx + 0.5} V${vy + 10} Q${vx + 0.5} ${vy + 0.5} ${vx + 10} ${vy + 0.5} Z" fill="${t.subtle}"/>`
-  );
-  // Stationary 2px Metallic Highlight Ridge on beam bottom edge
-  p.push(`<rect x="${vx + 1}" y="${vy + beamH}" width="${vw - 2}" height="2" fill="url(#metallic-ridge)"/>`);
-
-  p.push(ICONS.orderPrism(vx + 18, vy + 12.5, 15, t.ink));
-  p.push(text("SHIPPED PUBLIC", "mono", 11, vx + 40, vy + 24, t.ink, { wght: 600, tracking: 1.5 }));
-  p.push(text("03", "mono", 11, vx + vw - 18, vy + 24, t.muted, { wght: 500, tracking: 1.2, anchor: "end" }));
-
-  const bodyTop = vy + beamH + 2;
-  const sRowH = (vh - beamH - 2) / SHIPPED.length; // 178 / 3 = 59.33
-
-  SHIPPED.forEach((s, i) => {
-    const ry = bodyTop + i * sRowH;
-    if (i > 0) p.push(hline(vx + 1, vx + vw - 1, ry, t.ruleSoft));
-    if (s.active) {
-      p.push(`<rect x="${vx + 1}" y="${num(ry + 1)}" width="${vw - 2}" height="${num(sRowH - 1)}" fill="${t.rowActive}"/>`);
-      p.push(`<rect x="${vx + 10}" y="${num(ry + 14)}" width="2" height="${num(sRowH - 28)}" rx="1" fill="${t.filament}"/>`);
-    }
-
-    const dotFill = s.status === "live" ? t.liveDot : t.infoDot;
-    p.push(`<circle cx="${vx + 24}" cy="${num(ry + 22)}" r="3" fill="${dotFill}"/>`);
-    p.push(text(s.name, "sans", 14.5, vx + 36, ry + 26.5, t.ink, { wght: 600, tracking: -0.2 }));
-    p.push(text(s.note, "cjk", 12, vx + 36, ry + 46, t.muted, { wght: 400, tracking: 0.1 }));
-    p.push(text(s.spec, "mono", 11.5, vx + vw - 18, ry + 26, s.active ? t.ink : t.muted, { wght: 500, anchor: "end" }));
-  });
-  p.push(`</g>`);
-
-  // =========================================================================
-  // ROW 2 (y = 264..446): 3 Spacious Capability Columns (3 x 400px)
-  // =========================================================================
-  const r2Y = row1H;
-  PILLARS.forEach((item, i) => {
-    const cx = i * 400 + 36;
-    const nw = measure(item.idx, "mono", 12, 600, 1.2);
-    p.push(text(item.idx, "mono", 12, cx, r2Y + 38, t.accent, { wght: 600, tracking: 1.2 }));
-    p.push(text(item.tag, "cjk", 13, cx + nw + 10, r2Y + 38, t.muted, { wght: 500, tracking: 0.8 }));
-
-    p.push(text(item.title, "cjk", 21, cx, r2Y + 86, t.ink, { wght: 500, tracking: 0.3 }));
-    assertFits(item.desc, "cjk", 14, 328, 400, 0.2);
-    p.push(text(item.desc, "cjk", 14, cx, r2Y + 116, t.muted, { wght: 400, tracking: 0.2 }));
-    p.push(text(item.spec, "mono", 11, cx, r2Y + row2H - 26, t.faint, { wght: 500, tracking: 1.4 }));
-  });
-
-  // =========================================================================
-  // ROW 3 (y = 446..564): Minimal Airy Timeline Track (2021 — 2026)
-  // =========================================================================
-  const r3Y = row1H + row2H;
-  const lx0 = 40;
-  const lx1 = W - 40;
-  const axisY = r3Y + 60;
-  const step = (lx1 - lx0) / (TIMELINE.length - 1);
-
-  p.push(hline(lx0, lx1, axisY, t.rule));
-  // Subtle highlighted final segment (2025 -> 2026)
-  p.push(`<line x1="${num(lx1 - step)}" y1="${num(axisY + 0.5)}" x2="${num(lx1)}" y2="${num(axisY + 0.5)}" stroke="${t.accent}" stroke-width="1.5" shape-rendering="crispEdges"/>`);
-
-  TIMELINE.forEach(([yr, cap], i) => {
-    const cx = lx0 + i * step;
-    const last = i === TIMELINE.length - 1;
-    const anchor = i === 0 ? "start" : last ? "end" : "middle";
-    const ax = i === 0 ? 36 : last ? W - 36 : cx;
-
-    if (last) {
-      p.push(ICONS.anomalyBeacon(cx - 7, axisY - 6.5, 14, t.accent));
-    } else {
-      p.push(`<circle cx="${num(cx)}" cy="${num(axisY + 0.5)}" r="4" fill="${t.canvas}" stroke="${t.faint}" stroke-width="1.5"/>`);
-    }
-
-    p.push(text(yr, "mono", 12.5, ax, axisY - 18, last ? t.ink : t.muted, { wght: last ? 600 : 500, tracking: 1, anchor }));
-    p.push(text(cap, "cjk", 13.5, ax, axisY + 32, last ? t.ink : t.muted, { wght: last ? 500 : 400, tracking: 0.2, anchor }));
-  });
-
-  return wrapSvg(
-    W,
-    H,
-    "Lowkii — 50+ 企业 AI 落地场景；公开项目 airdrop-win、beanbridge、salesup；经营工作台、原生工具与 Agent 工程。",
-    p.join("")
-  );
-}
-
-// ---------------------------------------------------------------------------
-// Generate all 4 SVGs
+// Generate Light & Dark Borderless Gallery SVGs
 // ---------------------------------------------------------------------------
 
 fs.mkdirSync(OUT_DIR, { recursive: true });
 for (const [name, theme] of Object.entries(THEMES)) {
-  const heroSvg = buildHero(theme);
-  const wbSvg = buildWorkbench(theme);
-  fs.writeFileSync(path.join(OUT_DIR, `hero-${name}.svg`), heroSvg, "utf8");
-  fs.writeFileSync(path.join(OUT_DIR, `workbench-${name}.svg`), wbSvg, "utf8");
-  console.log(
-    `[ok] ${name}: hero=${(heroSvg.length / 1024).toFixed(1)}KB, workbench=${(wbSvg.length / 1024).toFixed(1)}KB`
-  );
+  const svg = buildGallery(theme);
+  const outPath = path.join(OUT_DIR, `gallery-${name}.svg`);
+  fs.writeFileSync(outPath, svg, "utf8");
+  console.log(`[ok] gallery-${name}.svg: ${(svg.length / 1024).toFixed(1)} KB`);
 }
