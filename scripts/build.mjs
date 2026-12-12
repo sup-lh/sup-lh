@@ -857,7 +857,7 @@ function buildPoster(t) {
 // ---------------------------------------------------------------------------
 
 const LINKS = [
-  { id: "site", label: "notes.exonflow.com ↗", primary: true },
+  { id: "lowkii", label: "lowkii.exonflow.com ↗", primary: true },
   { id: "reel", label: "/  实拍展厅", primary: false },
   { id: "llms", label: "/  AI 档案 /llms", primary: false },
   { id: "reeyo", label: "/  REEYO", primary: false },
