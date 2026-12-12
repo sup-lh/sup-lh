@@ -908,7 +908,7 @@ function buildLink(spec, t) {
 fs.mkdirSync(OUT_DIR, { recursive: true });
 
 for (const f of fs.readdirSync(OUT_DIR)) {
-  if (/^(gallery|hero|plate-|chip-|metric-).*\.svg$/.test(f)) {
+  if (/^(gallery|hero|plate-|chip-|metric-|link-|nav-).*\.svg$/.test(f)) {
     fs.unlinkSync(path.join(OUT_DIR, f));
   }
 }
@@ -930,7 +930,7 @@ function emit(filename, svg) {
 for (const [name, theme] of Object.entries(THEMES)) {
   emit(`poster-${name}.svg`, buildPoster(theme));
   for (const link of LINKS) {
-    emit(`link-${link.id}-${name}.svg`, buildLink(link, theme));
+    emit(`nav-${link.id}-${name}.svg`, buildLink(link, theme));
   }
 }
 

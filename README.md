@@ -7,12 +7,12 @@
 </a>
 
 <p align="left">
-  <a href="https://notes.exonflow.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/link-site-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/link-site-light.svg"><img alt="notes.exonflow.com" src="./assets/link-site-light.svg" height="30"></picture></a>&nbsp;
-  <a href="https://notes.exonflow.com/reel"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/link-reel-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/link-reel-light.svg"><img alt="实拍展厅" src="./assets/link-reel-light.svg" height="30"></picture></a>
-  <a href="https://notes.exonflow.com/llms"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/link-llms-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/link-llms-light.svg"><img alt="AI 档案 /llms" src="./assets/link-llms-light.svg" height="30"></picture></a>
-  <a href="https://tkpanel.exonflow.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/link-reeyo-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/link-reeyo-light.svg"><img alt="REEYO" src="./assets/link-reeyo-light.svg" height="30"></picture></a>
-  <a href="https://miutenn.exonflow.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/link-miutenn-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/link-miutenn-light.svg"><img alt="Miutenn" src="./assets/link-miutenn-light.svg" height="30"></picture></a>
-  <a href="mailto:suplin00001@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/link-mail-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/link-mail-light.svg"><img alt="suplin00001@gmail.com" src="./assets/link-mail-light.svg" height="30"></picture></a>
+  <a href="https://notes.exonflow.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/nav-site-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/nav-site-light.svg"><img alt="notes.exonflow.com" src="./assets/nav-site-light.svg" height="30"></picture></a>&nbsp;
+  <a href="https://notes.exonflow.com/reel"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/nav-reel-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/nav-reel-light.svg"><img alt="实拍展厅" src="./assets/nav-reel-light.svg" height="30"></picture></a>
+  <a href="https://notes.exonflow.com/llms"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/nav-llms-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/nav-llms-light.svg"><img alt="AI 档案 /llms" src="./assets/nav-llms-light.svg" height="30"></picture></a>
+  <a href="https://tkpanel.exonflow.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/nav-reeyo-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/nav-reeyo-light.svg"><img alt="REEYO" src="./assets/nav-reeyo-light.svg" height="30"></picture></a>
+  <a href="https://miutenn.exonflow.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/nav-miutenn-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/nav-miutenn-light.svg"><img alt="Miutenn" src="./assets/nav-miutenn-light.svg" height="30"></picture></a>
+  <a href="mailto:suplin00001@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/nav-mail-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/nav-mail-light.svg"><img alt="suplin00001@gmail.com" src="./assets/nav-mail-light.svg" height="30"></picture></a>
 </p>
 
 <br>
