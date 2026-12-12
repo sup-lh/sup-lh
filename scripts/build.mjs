@@ -1,29 +1,30 @@
 /**
- * Build the Borderless Breakout GitHub Profile Visual System for https://github.com/sup-lh
+ * Build the Asymmetric Layered Editorial Poster System for https://github.com/sup-lh
  *
- * Zero cards. Zero bounding cages. Zero AI Bento boxes. Zero corner annotations.
- * Order emerges purely from monumental scale, open architectural datum planes,
- * true alpha-masked z-layering, and forms that physically break past their horizon lines:
+ * Anti-AI Art Direction (synthesized from Swiss posters, Copenhagen editorial
+ * spreads, Recent.design, and Awwwards SOTM — zero equal 3-column lists,
+ * zero rounded cards, zero corner micro-annotations):
  *
- *   1. `hero-{light,dark}.svg` (1200 x 380, transparent ground):
- *      - Handwritten Lowkii signature in open gallery air.
- *      - Dual-voice monumental headline: recessed Geist 800 ("Models guess.")
- *        into peak-ink Geist 800 ("Systems") + Instrument Serif Italic
- *        ("guarantee.") with skip-ink terracotta underline.
- *      - Silent 3D-projected isometric field with 3 rising sculptural pillars.
- *   2. `metric-01/02/03-{light,dark}.svg` (396 x 226, 100% transparent, individually clickable):
- *      - ZERO card backgrounds, ZERO rounded rectangles, ZERO enclosing frames.
- *      - One open architectural horizon hairline runs cleanly across the composition.
- *      - Monumental 104px numerals (142 / 05 / 10) physically straddle and break
- *        ABOVE the horizon line, using true SVG alpha-mask knockouts so background
- *        elevation lines and breakout forms slice cleanly behind the foreground type
- *        on any GitHub theme (#FFFFFF, #0D1117, #22272E):
- *          * 01 (142): Rising stepped bars erupting past the upper ceiling line with terracotta summit.
- *          * 02 (05): Cantilevered 3-tier open datum planes piercing horizontally past the numeral.
- *          * 03 (10): Splayed open 9:16 gallery film frames breaking diagonally upward into open sky.
- *   3. `link-{site,llms,reeyo,miutenn,mail}-{light,dark}.svg` (native h=30, borderless editorial nav):
- *      - Only the primary portal carries a crisp dark/light ink pill; all secondary
- *        links float completely unboxed on transparent ground.
+ *   1. `poster-{light,dark}.svg` (1200 x 676, 100% transparent ground):
+ *      - ONE unified asymmetric editorial spread where Hero, 3D Architecture,
+ *        and Proof Numerals inhabit a single shared visual field connected by
+ *        a sweeping hairline compass arc.
+ *      - Dramatic Scale & Voice Contrast (Big -> Medium -> Small, NEVER 3 equal columns):
+ *          * Colossal `142` (204px Geist 800, lower-left) — pierced by ascending
+ *            breakout bars shattering past an open datum and overlapped cleanly
+ *            on its right flank by crisp alpha-masked editorial copy.
+ *          * Elevated Sculptural `5` (146px Instrument Serif Italic, mid-right,
+ *            staggered HIGHER to create a dynamic diagonal eye-path) — physically
+ *            threaded through 3 cantilevered architectural platform slabs + one
+ *            signature butter (#FFE382) intersection node.
+ *          * Compact `10` (92px Geist 800, lower-right) — physically overlapped
+ *            by 3 splayed, tilted 9:16 gallery film frames lifting freely into space.
+ *      - True SVG `<mask>` alpha knockouts everywhere overlapping layers cross
+ *        typography, working cleanly on GitHub Light (#FFFFFF), Dark (#0D1117),
+ *        and Dark Dimmed (#22272E).
+ *   2. `link-{site,reel,llms,reeyo,miutenn,mail}-{light,dark}.svg` (native h=30):
+ *      - Single ink pill for primary exhibition + unboxed transparent typographic
+ *        secondary links.
  *
  * Usage:
  *   node scripts/build.mjs <font-dir> <out-dir>
@@ -322,7 +323,7 @@ function renderSignature(x, y, scale, t) {
 }
 
 // ---------------------------------------------------------------------------
-// Silent Isometric Architectural Field (Hero Right)
+// Silent Sculpted Isometric Architectural Field (Upper-Right)
 // ---------------------------------------------------------------------------
 
 function poly(pts) {
@@ -330,10 +331,10 @@ function poly(pts) {
 }
 
 function buildDeterministicField(originX, originY, t) {
-  const ux = 32;
-  const uy = 15.5;
-  const vx = -32;
-  const vy = 15.5;
+  const ux = 31;
+  const uy = 15;
+  const vx = -31;
+  const vy = 15;
 
   function iso(gx, gy, gz = 0) {
     return [originX + gx * ux + gy * vx, originY + gx * uy + gy * vy - gz];
@@ -343,31 +344,31 @@ function buildDeterministicField(originX, originY, t) {
   const gap = 0.13;
 
   const PILLARS = new Map([
-    ["5,2", { h: 146, accent: true, delay: "0s" }],
-    ["4,4", { h: 104, accent: false, delay: "1.4s" }],
-    ["2,5", { h: 78, accent: false, delay: "2.8s" }],
+    ["5,2", { h: 142, accent: true, delay: "0s" }],
+    ["4,4", { h: 100, accent: false, delay: "1.4s" }],
+    ["2,5", { h: 74, accent: false, delay: "2.8s" }],
   ]);
 
   function floorHeight(x, y) {
     const s = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453;
     const f = s - Math.floor(s);
     const edgeFade = Math.min(x, y, N - 1 - x, N - 1 - y) === 0 ? 0.55 : 1;
-    return (7 + f * 15) * edgeFade;
+    return (7 + f * 14) * edgeFade;
   }
 
   function cellOpacity(x, y) {
     const dx = (x - 3.2) / 3.9;
     const dy = (y - 3.2) / 3.9;
     const d = Math.hypot(dx, dy);
-    if (d >= 1.12) return 0.18;
-    if (d >= 0.88) return 0.42;
+    if (d >= 1.12) return 0.16;
+    if (d >= 0.88) return 0.4;
     if (d >= 0.68) return 0.72;
     return 1.0;
   }
 
   const out = [];
   out.push(
-    `<ellipse cx="${num(originX + 20)}" cy="${num(originY + 86)}" rx="240" ry="136" fill="url(#field-glow)"/>`
+    `<ellipse cx="${num(originX + 18)}" cy="${num(originY + 84)}" rx="236" ry="132" fill="url(#field-glow)"/>`
   );
 
   const cells = [];
@@ -390,7 +391,7 @@ function buildDeterministicField(originX, originY, t) {
       out.push(
         `<g>` +
           `<line x1="${num(b1[0])}" y1="${num(b1[1])}" x2="${num(b2[0])}" y2="${num(b2[1])}" ` +
-          `stroke="${t.accent}" stroke-width="1.2" stroke-opacity="0.58" stroke-dasharray="4 4"/>` +
+          `stroke="${t.accent}" stroke-width="1.2" stroke-opacity="0.56" stroke-dasharray="4 4"/>` +
           `<line x1="${num(b1[0])}" y1="${num(b1[1])}" x2="${num(b2[0])}" y2="${num(b2[1])}" ` +
           `stroke="${t.accent}" stroke-width="4" stroke-opacity="0.14" class="scan-pulse"/>` +
           `</g>`
@@ -428,7 +429,7 @@ function buildDeterministicField(originX, originY, t) {
       );
     } else {
       const crownCenter = iso(x + 0.5, y + 0.5, h);
-      const beamTopY = crownCenter[1] - 64;
+      const beamTopY = crownCenter[1] - 60;
 
       const beamPath = poly([
         [tW[0], tW[1]],
@@ -482,7 +483,7 @@ function buildDeterministicField(originX, originY, t) {
 }
 
 // ---------------------------------------------------------------------------
-// Calibrated Light & Dark Design Tokens (95/5 Energy Budget)
+// Calibrated Light & Dark Design Tokens (95/5 Palette + Signature Butter Node)
 // ---------------------------------------------------------------------------
 
 const THEMES = {
@@ -492,16 +493,20 @@ const THEMES = {
     recessed: "#A09A91",
     body: "#3F3C37",
     muted: "#6E6960",
-    rule: "#DCD5CA",
-    ruleSoft: "#EAE4DB",
-    ruleStrong: "#C6BDB0",
+    rule: "#DDD6CB",
+    ruleSoft: "#EBE5DC",
+    ruleStrong: "#C4BBB0",
     accent: "#D14E24",
     accentDeep: "#9C3716",
     accentSoft: "rgba(209, 78, 36, 0.14)",
     accentGlow: "rgba(209, 78, 36, 0.08)",
-    ghostStroke: "#DDD6CB",
+    butter: "#FFE382",
+    butterRim: "#121110",
+    discFill: "#D14E24",
+    discOp: "0.14",
+    sheetFill: "#F5F1EA",
+    sheetStroke: "#DDD6CB",
     barBg: "#E6E0D6",
-    barFillSoft: "#EFEAE1",
     primaryPillBg: "#151413",
     primaryPillInk: "#FAF8F5",
     // Isometric field
@@ -534,16 +539,20 @@ const THEMES = {
     recessed: "#656B76",
     body: "#C6C0B6",
     muted: "#938D83",
-    rule: "#2B323E",
+    rule: "#2B3340",
     ruleSoft: "#1E242E",
-    ruleStrong: "#3A4352",
+    ruleStrong: "#3D4758",
     accent: "#E3784B",
     accentDeep: "#A64E28",
     accentSoft: "rgba(227, 120, 75, 0.16)",
-    accentGlow: "rgba(227, 120, 75, 0.11)",
-    ghostStroke: "#262D3A",
-    barBg: "#1E2430",
-    barFillSoft: "#161B24",
+    accentGlow: "rgba(227, 120, 75, 0.10)",
+    butter: "#FFE382",
+    butterRim: "#0D1117",
+    discFill: "#E3784B",
+    discOp: "0.18",
+    sheetFill: "#161B24",
+    sheetStroke: "#2B3340",
+    barBg: "#1F2633",
     primaryPillBg: "#F4F0E8",
     primaryPillInk: "#111318",
     // Isometric field
@@ -573,14 +582,59 @@ const THEMES = {
 };
 
 // ---------------------------------------------------------------------------
-// ACT I: Pure Monumental Editorial Frontispiece (1200 x 380)
+// UNIFIED ASYMMETRIC LAYERED EDITORIAL POSTER SPREAD (1200 x 676)
+// Destroys the robotic 3-equal-column shelf:
+//   * Top-Left: Signature + Monumental Headline
+//   * Top-Right: Sculpted Isometric Pillars
+//   * Sweeping Architectural Compass Arc linking all planes
+//   * Lower-Left (COLOSSAL 204px): `142` pierced by ascending breakout bars &
+//     overlapped cleanly by its bold editorial statement
+//   * Mid-Right (ELEVATED 148px Italic Serif): `5` threaded horizontally by
+//     cantilevered 3-tier slabs + signature butter node
+//   * Lower-Right (COMPACT 94px): `10` overlapped by splayed tilted 9:16 frames
 // ---------------------------------------------------------------------------
 
-function buildHero(t) {
+function buildPoster(t) {
   const W = 1200;
-  const H = 380;
+  const H = 696;
   const padL = 2;
   const p = [];
+
+  // Pre-compute major foreground vector paths so our true SVG alpha-masks
+  // cleanly break background arcs, slabs, bars, and frames behind typography!
+
+  // 1) COLOSSAL ANCHOR: `142` (204px Geist 800, bottom-left — massive scale dominance!)
+  const n1Size = 204;
+  const n1X = -8;
+  const n1Y = 610;
+  const w14 = measure("14", "sans", n1Size, 800, -10.5);
+  const w2 = measure("2", "sans", n1Size, 800, -10.5);
+  const d14 = textPathD("14", "sans", n1Size, n1X, n1Y, { wght: 800, tracking: -10.5 });
+  const d2 = textPathD("2", "sans", n1Size, n1X + w14, n1Y, { wght: 800, tracking: -10.5 });
+  const d142 = d14 + d2;
+
+  // 2) ELEVATED COUNTERWEIGHT: `5` (154px Instrument Serif Italic, staggered HIGHER in center-right!)
+  const n2Size = 154;
+  const n2X = 636;
+  const n2Y = 486;
+  const d5 = textPathD("5", "serif-i", n2Size, n2X, n2Y, { wght: 400 });
+  const w5 = measure("5", "serif-i", n2Size, 400);
+
+  // 3) COMPACT DIAGONAL ANCHOR: `10` (94px Geist 800, lower-right!)
+  const n3Size = 94;
+  const n3X = 746;
+  const n3Y = 656;
+  const w1_10 = measure("1", "sans", n3Size, 800, -4.5);
+  const d1_10 = textPathD("1", "sans", n3Size, n3X, n3Y, { wght: 800, tracking: -4.5 });
+  const d0_10 = textPathD("0", "sans", n3Size, n3X + w1_10, n3Y, { wght: 800, tracking: -4.5 });
+  const d10 = d1_10 + d0_10;
+
+  // Editorial label straddling the outer-right lower edge of colossal `142` (clean half-overlap breakout!)
+  const lbl1X = 326;
+  const lbl1Y = 574;
+  const lbl1TitleD = textPathD("家企业 ↗", "cjk", 24, lbl1X, lbl1Y, { wght: 600, tracking: 0.4 });
+  const lbl1Sub = "1→9 梯队全员认证 · 866W ARR · NDR 106.65%";
+  assertFits(lbl1Sub, "cjk", 15.5, 360, 400, 0.15);
 
   p.push(
     `<defs>` +
@@ -590,16 +644,13 @@ function buildHero(t) {
       `<stop offset="100%" stop-color="${t.fieldGlow}" stop-opacity="0"/>` +
       `</radialGradient>` +
       `<linearGradient id="pillar-top" x1="0%" y1="0%" x2="100%" y2="100%">` +
-      `<stop offset="0%" stop-color="${t.pillarTopA}"/>` +
-      `<stop offset="100%" stop-color="${t.pillarTopB}"/>` +
+      `<stop offset="0%" stop-color="${t.pillarTopA}"/><stop offset="100%" stop-color="${t.pillarTopB}"/>` +
       `</linearGradient>` +
       `<linearGradient id="pillar-left" x1="0%" y1="0%" x2="0%" y2="100%">` +
-      `<stop offset="0%" stop-color="${t.pillarLeftA}"/>` +
-      `<stop offset="100%" stop-color="${t.pillarLeftB}"/>` +
+      `<stop offset="0%" stop-color="${t.pillarLeftA}"/><stop offset="100%" stop-color="${t.pillarLeftB}"/>` +
       `</linearGradient>` +
       `<linearGradient id="pillar-right" x1="0%" y1="0%" x2="0%" y2="100%">` +
-      `<stop offset="0%" stop-color="${t.pillarRightA}"/>` +
-      `<stop offset="100%" stop-color="${t.pillarRightB}"/>` +
+      `<stop offset="0%" stop-color="${t.pillarRightA}"/><stop offset="100%" stop-color="${t.pillarRightB}"/>` +
       `</linearGradient>` +
       `<linearGradient id="beam-accent" x1="0%" y1="100%" x2="0%" y2="0%">` +
       `<stop offset="0%" stop-color="${t.beamAccentColor}" stop-opacity="${t.beamAccentOp}"/>` +
@@ -609,42 +660,180 @@ function buildHero(t) {
       `<stop offset="0%" stop-color="${t.beamSoftColor}" stop-opacity="${t.beamSoftOp}"/>` +
       `<stop offset="100%" stop-color="${t.beamSoftColor}" stop-opacity="0"/>` +
       `</linearGradient>` +
+      `<linearGradient id="m1-peak" x1="0%" y1="100%" x2="0%" y2="0%">` +
+      `<stop offset="0%" stop-color="${t.accent}" stop-opacity="0.22"/>` +
+      `<stop offset="100%" stop-color="${t.accent}" stop-opacity="1"/>` +
+      `</linearGradient>` +
+      `<linearGradient id="m1-plume" x1="0%" y1="100%" x2="0%" y2="0%">` +
+      `<stop offset="0%" stop-color="${t.accent}" stop-opacity="0.18"/>` +
+      `<stop offset="100%" stop-color="${t.accent}" stop-opacity="0"/>` +
+      `</linearGradient>` +
+      `<linearGradient id="m2-spine" x1="0%" y1="0%" x2="100%" y2="0%">` +
+      `<stop offset="0%" stop-color="${t.accent}" stop-opacity="0.08"/>` +
+      `<stop offset="48%" stop-color="${t.accent}" stop-opacity="0.96"/>` +
+      `<stop offset="100%" stop-color="${t.accent}" stop-opacity="0.35"/>` +
+      `</linearGradient>` +
+      `<linearGradient id="arc-fade" x1="0%" y1="100%" x2="100%" y2="0%">` +
+      `<stop offset="0%" stop-color="${t.rule}" stop-opacity="0.12"/>` +
+      `<stop offset="45%" stop-color="${t.ruleStrong}" stop-opacity="0.88"/>` +
+      `<stop offset="100%" stop-color="${t.rule}" stop-opacity="0.08"/>` +
+      `</linearGradient>` +
+      // Master alpha knockout mask: cleanly cuts breathing air around colossal 142, italic 5, and compact 10
+      `<mask id="type-ko">` +
+      `<rect x="0" y="0" width="${W}" height="${H}" fill="#ffffff"/>` +
+      `<path d="${d142}" fill="#000000" stroke="#000000" stroke-width="14" stroke-linejoin="round"/>` +
+      `<path d="${d5}" fill="#000000" stroke="#000000" stroke-width="12" stroke-linejoin="round"/>` +
+      `<path d="${d10}" fill="#000000" stroke="#000000" stroke-width="10" stroke-linejoin="round"/>` +
+      `</mask>` +
+      // Secondary knockout around the overlapping editorial title crossing `142`'s bottom-right edge
+      `<mask id="ko-142-over">` +
+      `<rect x="0" y="0" width="${W}" height="${H}" fill="#ffffff"/>` +
+      `<path d="${lbl1TitleD}" fill="#000000" stroke="#000000" stroke-width="10" stroke-linejoin="round"/>` +
+      `</mask>` +
       `</defs>`
   );
 
+  // =========================================================================
+  // LAYER 0: UNIFYING ARCHITECTURAL GEOMETRY (Masked cleanly behind foreground type!)
+  // =========================================================================
+  p.push(`<g mask="url(#type-ko)">`);
+
+  // A. Sweeping Architectural Compass Arc connecting lower-left `142` -> mid-right `5` -> upper-right pillars!
+  p.push(
+    `<path d="M 68 676 C 248 498, 560 384, 962 342" fill="none" stroke="url(#arc-fade)" stroke-width="1.15"/>` +
+      `<path d="M 164 684 C 350 540, 636 442, 1086 398" fill="none" stroke="${t.ruleSoft}" stroke-width="0.9" stroke-dasharray="3 6"/>`
+  );
+
+  // B. Broken Horizontal Reference Line behind `142` (only left half — intentionally stops mid-canvas!)
+  p.push(`<line x1="0" y1="588.5" x2="548" y2="588.5" stroke="${t.rule}" stroke-width="1"/>`);
+
+  // C. Layered Translucent Terracotta Disc behind the shoulder of `142` (Swiss Momentum Poster rhythm!)
+  p.push(`<circle cx="318" cy="480" r="56" fill="${t.discFill}" opacity="${t.discOp}"/>`);
+
+  // D. Ascending Breakout Bars rising BEHIND the right flank of `142` & SHATTERING ABOVE its top cap
+  //    while staying cleanly below cnSub (y=340 -> bar summit y=384, 44px clean air!)
+  const bars = [
+    { x: 264, h: 34, mode: "base" },
+    { x: 292, h: 54, mode: "base" },
+    { x: 320, h: 80, mode: "base" },
+    { x: 348, h: 112, mode: "mid" },
+    { x: 378, h: 152, mode: "peak" }, // rises from y=536 to y=384 — soaring 80px PAST `142`'s top & 44px clear of cnSub!
+  ];
+  const barBaseY = 536;
+  p.push(`<line x1="252" y1="444.5" x2="432" y2="444.5" stroke="${t.rule}" stroke-width="0.9" stroke-dasharray="3 4"/>`);
+  for (const b of bars) {
+    const by = barBaseY - b.h;
+    if (b.mode === "peak") {
+      p.push(`<rect x="${b.x - 7}" y="${by - 20}" width="30" height="${b.h + 20}" fill="url(#m1-plume)"/>`);
+      p.push(`<rect x="${b.x}" y="${by}" width="16" height="${b.h}" rx="2.5" fill="url(#m1-peak)"/>`);
+      p.push(`<rect x="${b.x}" y="${by - 7}" width="16" height="3" rx="1" fill="${t.accent}"/>`);
+    } else if (b.mode === "mid") {
+      p.push(`<rect x="${b.x}" y="${by}" width="14" height="${b.h}" rx="2" fill="${t.accent}" opacity="0.42"/>`);
+    } else {
+      p.push(`<rect x="${b.x}" y="${by}" width="14" height="${b.h}" rx="2" fill="${t.barBg}"/>`);
+    }
+  }
+
+  // E. Cantilevered 3-Tier Architectural Platform Slabs threading horizontally THROUGH elevated `5`!
+  p.push(`<rect x="598" y="394" width="96" height="9" rx="2" fill="${t.barBg}"/>`);
+  p.push(`<rect x="706" y="394" width="112" height="9" rx="2" fill="${t.barBg}"/>`);
+  p.push(`<rect x="830" y="394" width="136" height="9" rx="2" fill="${t.barBg}"/>`);
+  // Continuous terracotta Unified SDK spine slicing straight through behind italic `5`
+  p.push(`<rect x="554" y="424" width="470" height="7.5" rx="2" fill="url(#m2-spine)"/>`);
+  // Signature Butter (#FFE382) intersection node
+  p.push(`<circle cx="618" cy="427.8" r="5.5" fill="${t.butter}" stroke="${t.butterRim}" stroke-width="1.35"/>`);
+  p.push(`<circle cx="1024" cy="427.8" r="3.6" fill="${t.accent}"/>`);
+  // Lower 5 shared mid-platform bars with clean breathing air above `站商用矩阵`
+  for (let i = 0; i < 5; i++) {
+    p.push(`<rect x="${608 + i * 76}" y="448" width="62" height="6.5" rx="1.5" fill="${t.barBg}" opacity="0.88"/>`);
+  }
+
+  // F. Splayed, Tilted 9:16 Gallery Film Frames physically overlapping behind the terracotta `0` of `10`!
+  p.push(
+    `<g transform="translate(856 594) rotate(-15)">` +
+      `<rect x="-26" y="-44" width="52" height="88" rx="6" fill="${t.sheetFill}" stroke="${t.sheetStroke}" stroke-width="1.15"/>` +
+      `</g>` +
+      `<g transform="translate(944 602) rotate(12)">` +
+      `<rect x="-26" y="-44" width="52" height="88" rx="6" fill="${t.sheetFill}" stroke="${t.sheetStroke}" stroke-width="1.15"/>` +
+      `</g>` +
+      `<g transform="translate(902 580) rotate(-3)">` +
+      `<rect x="-30" y="-52" width="60" height="104" rx="7" fill="${t.accentGlow}" stroke="${t.accent}" stroke-width="1.55"/>` +
+      `<line x1="-18" y1="-35" x2="18" y2="-35" stroke="${t.accent}" stroke-width="1" opacity="0.42"/>` +
+      `<line x1="-18" y1="35" x2="8" y2="35" stroke="${t.accent}" stroke-width="1" opacity="0.42"/>` +
+      `<path d="M-5 -8 L10 0 L-5 8 Z" fill="${t.accent}"/>` +
+      `</g>`
+  );
+
+  p.push(`</g>`); // end masked background geometry
+
+  // =========================================================================
+  // LAYER 1: UPPER HERO STAGE (Signature + Dual-Voice Headline + 3D Isometric Field)
+  // =========================================================================
   p.push(renderSignature(padL, 6, 0.78, t));
-  p.push(buildDeterministicField(958, 144, t));
+  p.push(buildDeterministicField(962, 134, t));
 
-  const sansSize = 80;
-  const serifSize = 95;
-  p.push(text("Models guess.", "sans", sansSize, padL - 4, 150, t.recessed, { wght: 800, tracking: -3.2 }));
+  const sansSize = 78;
+  const serifSize = 93;
+  p.push(text("Models guess.", "sans", sansSize, padL - 4, 146, t.recessed, { wght: 800, tracking: -3.2 }));
 
-  const line2Y = 244;
+  const line2Y = 238;
   const wSystems = measure("Systems ", "sans", sansSize, 800, -3.2);
   const wGuarantee = measure("guarantee", "serif-i", serifSize, 400, -1.5);
   const guarX = padL - 4 + wSystems;
-
-  const totalLine2 = wSystems + wGuarantee + measure(".", "serif", serifSize, 400, 0);
-  if (totalLine2 > 714) {
-    throw new Error(`Hero Line 2 too wide: ${totalLine2.toFixed(1)}px`);
-  }
 
   p.push(text("Systems ", "sans", sansSize, padL - 4, line2Y, t.ink, { wght: 800, tracking: -3.2 }));
   p.push(text("guarantee", "serif-i", serifSize, guarX, line2Y, t.ink, { wght: 400, tracking: -1.5 }));
   p.push(text(".", "serif", serifSize, guarX + wGuarantee + 1, line2Y, t.accent, { wght: 400 }));
 
+  // Razor skip-ink terracotta underline clearing italic 'g' descender
   p.push(
-    `<line x1="${num(guarX + 44)}" y1="${num(line2Y + 11.5)}" x2="${num(guarX + wGuarantee - 2)}" y2="${num(line2Y + 11.5)}" ` +
+    `<line x1="${num(guarX + 43)}" y1="${num(line2Y + 11.5)}" x2="${num(guarX + wGuarantee - 2)}" y2="${num(line2Y + 11.5)}" ` +
       `stroke="${t.accent}" stroke-width="2.2" stroke-linecap="square"/>`
   );
 
   const cnLead = "让概率模型，跑在确定性工程边界里。";
-  assertFits(cnLead, "cjk", 23, 660, 500, 0.35);
-  p.push(text(cnLead, "cjk", 23, padL, 316, t.ink, { wght: 500, tracking: 0.35 }));
+  assertFits(cnLead, "cjk", 22.5, 640, 500, 0.35);
+  p.push(text(cnLead, "cjk", 22.5, padL, 306, t.ink, { wght: 500, tracking: 0.35 }));
 
   const cnSub = "企业级 AI 架构师 · 广深 FDE 团队负责人 · 从生产系统到组织标准";
-  assertFits(cnSub, "cjk", 17, 680, 400, 0.25);
-  p.push(text(cnSub, "cjk", 17, padL, 352, t.muted, { wght: 400, tracking: 0.25 }));
+  assertFits(cnSub, "cjk", 16.5, 650, 400, 0.25);
+  p.push(text(cnSub, "cjk", 16.5, padL, 340, t.muted, { wght: 400, tracking: 0.25 }));
+
+  // =========================================================================
+  // LAYER 2: FOREGROUND ASYMMETRIC MONUMENTAL NUMERALS (BIG × MEDIUM × SMALL!)
+  // =========================================================================
+
+  // 1) COLOSSAL `142` (204px) — masked locally where "家企业 ↗" overlaps its lower-right tail!
+  p.push(`<g mask="url(#ko-142-over)">`);
+  p.push(`<path fill="${t.ink}" d="${d14}"/>`);
+  p.push(`<path fill="${t.accent}" d="${d2}"/>`);
+  p.push(`</g>`);
+
+  // Editorial label physically straddling the outer-right lower edge of `142`
+  p.push(text("家企业", "cjk", 24, lbl1X, lbl1Y, t.ink, { wght: 600, tracking: 0.4 }));
+  const wUnit1 = measure("家企业", "cjk", 24, 600, 0.4);
+  p.push(text("↗", "sans", 21, lbl1X + wUnit1 + 8, lbl1Y - 1, t.accent, { wght: 600 }));
+  p.push(text(lbl1Sub, "cjk", 15.5, 4, 656, t.muted, { wght: 400, tracking: 0.15 }));
+
+  // 2) ELEVATED SCULPTURAL `5` (154px Instrument Serif Italic in terracotta — staggered HIGHER!)
+  p.push(`<path fill="${t.accent}" d="${d5}"/>`);
+  const n2TextX = n2X + w5 + 22;
+  p.push(text("站商用矩阵", "cjk", 21, n2TextX, 488, t.ink, { wght: 600, tracking: 0.4 }));
+  const wUnit2 = measure("站商用矩阵", "cjk", 21, 600, 0.4);
+  p.push(text("↗", "sans", 18, n2TextX + wUnit2 + 8, 487, t.accent, { wght: 600 }));
+  const lbl2Sub = "5 大共享中台 · 15,000+ 用户 · 月 GMV 20W+";
+  assertFits(lbl2Sub, "cjk", 15, W - n2TextX - 4, 400, 0.15);
+  p.push(text(lbl2Sub, "cjk", 15, n2TextX, 518, t.muted, { wght: 400, tracking: 0.15 }));
+
+  // 3) COMPACT DIAGONAL ANCHOR `10` (94px Geist 800, lower-right — overlapped by splayed frames!)
+  p.push(`<path fill="${t.ink}" d="${d1_10}"/>`);
+  p.push(`<path fill="${t.accent}" d="${d0_10}"/>`);
+  const n3TextX = 994;
+  p.push(text("支实拍案例", "cjk", 20, n3TextX, 622, t.ink, { wght: 600, tracking: 0.4 }));
+  const wUnit3 = measure("支实拍案例", "cjk", 20, 600, 0.4);
+  p.push(text("↗", "sans", 17.5, n3TextX + wUnit3 + 6, 621, t.accent, { wght: 600 }));
+  p.push(text("5 套独立系统", "cjk", 15, n3TextX, 650, t.muted, { wght: 400, tracking: 0.15 }));
+  p.push(text("1 套工程工具链", "cjk", 15, n3TextX, 674, t.muted, { wght: 400, tracking: 0.15 }));
 
   const css = [
     `.beam-breath{animation:beamCalm 6.4s ease-in-out infinite}`,
@@ -657,252 +846,22 @@ function buildHero(t) {
   return wrapSvg(
     W,
     H,
-    "Lowkii — Models guess. Systems guarantee. 让概率模型跑在确定性工程边界里。",
+    "Lowkii — Models guess. Systems guarantee. 142 家企业交付，5 站商用矩阵，10 支实拍案例。",
     p.join(""),
     css
   );
 }
 
 // ---------------------------------------------------------------------------
-// ACT II: Borderless Breakout Architectural Metrics (396 x 226 each, ZERO CARDS!)
-// Each metric floats on pure transparent ground; monumental numerals & dynamic
-// architectural forms physically pierce & break PAST an open horizon datum line,
-// using true SVG alpha-mask knockouts so lines slice cleanly behind foreground ink!
-// ---------------------------------------------------------------------------
-
-function buildMetric01(t) {
-  const W = 396;
-  const H = 226;
-  const horizonY = 124; // Shared continuous open architectural datum line
-  const numY = 136; // Numeral physically crosses & drops 12px PAST the horizon line!
-  const numSize = 104;
-  const p = [];
-
-  const w14 = measure("14", "sans", numSize, 800, -4.5);
-  const d14 = textPathD("14", "sans", numSize, 0, numY, { wght: 800, tracking: -4.5 });
-  const d2 = textPathD("2", "sans", numSize, w14, numY, { wght: 800, tracking: -4.5 });
-  const fullNumD = d14 + d2;
-
-  // True transparent alpha-mask knockout around the giant "142" so the open horizon
-  // and ascending bars break cleanly behind the numerals on ANY GitHub background!
-  p.push(
-    `<defs>` +
-      `<mask id="m1-ko">` +
-      `<rect x="0" y="0" width="${W}" height="${H}" fill="#ffffff"/>` +
-      `<path d="${fullNumD}" fill="#000000" stroke="#000000" stroke-width="11" stroke-linejoin="round"/>` +
-      `</mask>` +
-      `<linearGradient id="m1-peak" x1="0%" y1="100%" x2="0%" y2="0%">` +
-      `<stop offset="0%" stop-color="${t.accent}" stop-opacity="0.28"/>` +
-      `<stop offset="100%" stop-color="${t.accent}" stop-opacity="1"/>` +
-      `</linearGradient>` +
-      `<linearGradient id="m1-plume" x1="0%" y1="100%" x2="0%" y2="0%">` +
-      `<stop offset="0%" stop-color="${t.accent}" stop-opacity="0.16"/>` +
-      `<stop offset="100%" stop-color="${t.accent}" stop-opacity="0"/>` +
-      `</linearGradient>` +
-      `</defs>`
-  );
-
-  // LAYER 0 (Masked behind giant foreground 142):
-  // Open architectural datum line + ceiling guide + ascending stepped columns
-  // where the final terracotta column LITERALLY BREAKS ABOVE the upper ceiling line!
-  const ceilingY = 48;
-  p.push(`<g mask="url(#m1-ko)">`);
-  // Faint upper ceiling hairline (what gets broken!)
-  p.push(
-    `<line x1="172" y1="${ceilingY}.5" x2="${W - 8}" y2="${ceilingY}.5" stroke="${t.ruleSoft}" stroke-width="1" stroke-dasharray="3 4"/>`
-  );
-  // Open horizon datum line (zero box!)
-  p.push(`<line x1="0" y1="${horizonY}.5" x2="${W}" y2="${horizonY}.5" stroke="${t.rule}" stroke-width="1"/>`);
-  // Ascending architectural bars rising from the horizon — final bar breaks cleanly ABOVE ceilingY!
-  const bars = [
-    { x: 186, h: 16, peak: false },
-    { x: 210, h: 24, peak: false },
-    { x: 234, h: 35, peak: false },
-    { x: 258, h: 48, peak: false },
-    { x: 282, h: 64, peak: false },
-    { x: 306, h: 82, peak: "mid" },
-    { x: 332, h: 112, peak: "top" }, // reaches y=12 — soaring 36px PAST ceilingY!
-  ];
-  for (const b of bars) {
-    const by = horizonY - b.h;
-    if (b.peak === "top") {
-      // Soft upward breakout plume above the summit
-      p.push(`<rect x="${b.x - 5}" y="0" width="24" height="${by + 16}" fill="url(#m1-plume)"/>`);
-      p.push(`<rect x="${b.x}" y="${by}" width="14" height="${b.h}" rx="2" fill="url(#m1-peak)"/>`);
-      // Crisp floating datum tick piercing past summit
-      p.push(`<rect x="${b.x}" y="${by - 6}" width="14" height="2.5" rx="1" fill="${t.accent}"/>`);
-    } else if (b.peak === "mid") {
-      p.push(`<rect x="${b.x}" y="${by}" width="12" height="${b.h}" rx="2" fill="${t.accent}" opacity="0.45"/>`);
-    } else {
-      p.push(`<rect x="${b.x}" y="${by}" width="12" height="${b.h}" rx="2" fill="${t.barBg}"/>`);
-    }
-  }
-  p.push(`</g>`);
-
-  // LAYER 1 (Foreground — giant "142" straddling the horizon freely, zero frame!)
-  p.push(`<path fill="${t.ink}" d="${d14}"/>`);
-  p.push(`<path fill="${t.accent}" d="${d2}"/>`);
-
-  // LAYER 2 (Open editorial typography beneath the broken horizon line)
-  p.push(text("家企业", "cjk", 20, 2, 174, t.ink, { wght: 600, tracking: 0.4 }));
-  const unitW = measure("家企业", "cjk", 20, 600, 0.4);
-  p.push(text("↗", "sans", 18, 2 + unitW + 8, 173, t.accent, { wght: 600 }));
-
-  const foot = "1→9 梯队全员认证 · 866W ARR · NDR 106.65%";
-  assertFits(foot, "cjk", 15, W - 8, 400, 0.12);
-  p.push(text(foot, "cjk", 15, 2, 206, t.muted, { wght: 400, tracking: 0.12 }));
-
-  return wrapSvg(W, H, "142 家企业 — 1→9 梯队全员认证，866W ARR，NDR 106.65%", p.join(""));
-}
-
-function buildMetric02(t) {
-  const W = 396;
-  const H = 226;
-  const horizonY = 124;
-  const numY = 136;
-  const numSize = 104;
-  const p = [];
-
-  const w0 = measure("0", "sans", numSize, 800, -4.5);
-  const d0 = textPathD("0", "sans", numSize, 4, numY, { wght: 800, tracking: -4.5 });
-  const d5 = textPathD("5", "sans", numSize, 4 + w0, numY, { wght: 800, tracking: -4.5 });
-  const fullNumD = d0 + d5;
-
-  p.push(
-    `<defs>` +
-      `<mask id="m2-ko">` +
-      `<rect x="0" y="0" width="${W}" height="${H}" fill="#ffffff"/>` +
-      `<path d="${fullNumD}" fill="#000000" stroke="#000000" stroke-width="11" stroke-linejoin="round"/>` +
-      `</mask>` +
-      `<linearGradient id="m2-spine" x1="0%" y1="0%" x2="100%" y2="0%">` +
-      `<stop offset="0%" stop-color="${t.accent}" stop-opacity="0.18"/>` +
-      `<stop offset="55%" stop-color="${t.accent}" stop-opacity="0.95"/>` +
-      `<stop offset="100%" stop-color="${t.accent}" stop-opacity="0.45"/>` +
-      `</linearGradient>` +
-      `</defs>`
-  );
-
-  // LAYER 0 (Masked behind giant foreground 05):
-  // Open horizon + cantilevered 3-tier architectural planes piercing horizontally
-  // straight through and BEYOND the numeral — zero enclosing box!
-  p.push(`<g mask="url(#m2-ko)">`);
-  p.push(`<line x1="0" y1="${horizonY}.5" x2="${W}" y2="${horizonY}.5" stroke="${t.rule}" stroke-width="1"/>`);
-
-  // Cantilevered L3 / L2 / L1 architectural slabs extending past the right edge of 05
-  // L3: three floating open app bars
-  p.push(`<rect x="132" y="42" width="68" height="10" rx="2" fill="${t.barBg}"/>`);
-  p.push(`<rect x="210" y="42" width="68" height="10" rx="2" fill="${t.barBg}"/>`);
-  p.push(`<rect x="288" y="42" width="84" height="10" rx="2" fill="${t.barBg}"/>`);
-
-  // L2: continuous terracotta Unified SDK spine emerging from behind 5 out to x=392!
-  p.push(`<rect x="88" y="68" width="304" height="8" rx="2" fill="url(#m2-spine)"/>`);
-  // Crisp terminal beacon breaking past the right datum edge
-  p.push(`<circle cx="388" cy="72" r="3.5" fill="${t.accent}"/>`);
-
-  // L1: five stepped shared mid-platform bars floating openly above the horizon
-  for (let i = 0; i < 5; i++) {
-    p.push(`<rect x="${132 + i * 48}" y="92" width="38" height="7" rx="1.5" fill="${t.barBg}" opacity="0.88"/>`);
-  }
-  // Open vertical architectural tie-lines connecting the cantilevered tiers
-  for (const tx of [166, 244, 326]) {
-    p.push(`<line x1="${tx}.5" y1="52" x2="${tx}.5" y2="92" stroke="${t.rule}" stroke-width="1" stroke-dasharray="2 3"/>`);
-  }
-  p.push(`</g>`);
-
-  // LAYER 1 (Foreground — giant "05" straddling the cantilevered planes & horizon!)
-  p.push(`<path fill="${t.ink}" d="${d0}"/>`);
-  p.push(`<path fill="${t.accent}" d="${d5}"/>`);
-
-  // LAYER 2 (Open editorial typography beneath)
-  p.push(text("站商用矩阵", "cjk", 20, 6, 174, t.ink, { wght: 600, tracking: 0.4 }));
-  const unitW = measure("站商用矩阵", "cjk", 20, 600, 0.4);
-  p.push(text("↗", "sans", 18, 6 + unitW + 8, 173, t.accent, { wght: 600 }));
-
-  const foot = "5 大共享中台 · 15,000+ 用户 · 月 GMV 20W+";
-  assertFits(foot, "cjk", 15, W - 12, 400, 0.12);
-  p.push(text(foot, "cjk", 15, 6, 206, t.muted, { wght: 400, tracking: 0.12 }));
-
-  return wrapSvg(W, H, "05 站商用矩阵 — 5 大共享中台，15,000+ 用户，月 GMV 20W+", p.join(""));
-}
-
-function buildMetric03(t) {
-  const W = 396;
-  const H = 226;
-  const horizonY = 124;
-  const numY = 136;
-  const numSize = 104;
-  const p = [];
-
-  const w1 = measure("1", "sans", numSize, 800, -4.5);
-  const d1 = textPathD("1", "sans", numSize, 4, numY, { wght: 800, tracking: -4.5 });
-  const d0 = textPathD("0", "sans", numSize, 4 + w1, numY, { wght: 800, tracking: -4.5 });
-  const fullNumD = d1 + d0;
-
-  p.push(
-    `<defs>` +
-      `<mask id="m3-ko">` +
-      `<rect x="0" y="0" width="${W}" height="${H}" fill="#ffffff"/>` +
-      `<path d="${fullNumD}" fill="#000000" stroke="#000000" stroke-width="11" stroke-linejoin="round"/>` +
-      `</mask>` +
-      `</defs>`
-  );
-
-  // LAYER 0 (Masked behind giant foreground 10):
-  // Open horizon + splayed, tilted 9:16 architectural film frames breaking freely
-  // upward & outward into open gallery sky (zero container clipping them!)
-  p.push(`<g mask="url(#m3-ko)">`);
-  p.push(`<line x1="0" y1="${horizonY}.5" x2="${W}" y2="${horizonY}.5" stroke="${t.rule}" stroke-width="1"/>`);
-
-  // Frame 1 (recessed tilted left-back)
-  p.push(
-    `<g transform="translate(186 78) rotate(-11)">` +
-      `<rect x="-24" y="-42" width="48" height="84" rx="5" fill="${t.barFillSoft}" stroke="${t.rule}" stroke-width="1.1"/>` +
-      `</g>`
-  );
-  // Frame 2 (recessed tilted right-back)
-  p.push(
-    `<g transform="translate(316 82) rotate(12)">` +
-      `<rect x="-24" y="-42" width="48" height="84" rx="5" fill="${t.barFillSoft}" stroke="${t.rule}" stroke-width="1.1"/>` +
-      `</g>`
-  );
-  // Frame 3 (hero 9:16 frame soaring HIGH past the top datum at +3° tilt with terracotta edge & play mark!)
-  p.push(
-    `<g transform="translate(254 64) rotate(4)">` +
-      `<rect x="-29" y="-50" width="58" height="100" rx="6" fill="${t.accentGlow}" stroke="${t.accent}" stroke-width="1.5"/>` +
-      `<line x1="-18" y1="-34" x2="18" y2="-34" stroke="${t.accent}" stroke-width="1" opacity="0.45"/>` +
-      `<line x1="-18" y1="34" x2="6" y2="34" stroke="${t.accent}" stroke-width="1" opacity="0.45"/>` +
-      `<path d="M-5 -8 L10 0 L-5 8 Z" fill="${t.accent}"/>` +
-      `</g>`
-  );
-  p.push(`</g>`);
-
-  // LAYER 1 (Foreground — giant "10" straddling the horizon & overlapping the fanned frames!)
-  p.push(`<path fill="${t.ink}" d="${d1}"/>`);
-  p.push(`<path fill="${t.accent}" d="${d0}"/>`);
-
-  // LAYER 2 (Open editorial typography beneath)
-  p.push(text("支实拍案例", "cjk", 20, 6, 174, t.ink, { wght: 600, tracking: 0.4 }));
-  const unitW = measure("支实拍案例", "cjk", 20, 600, 0.4);
-  p.push(text("↗", "sans", 18, 6 + unitW + 8, 173, t.accent, { wght: 600 }));
-
-  const foot = "5 套独立系统 · 1 套工程工具链 · 实拍展厅";
-  assertFits(foot, "cjk", 15, W - 12, 400, 0.12);
-  p.push(text(foot, "cjk", 15, 6, 206, t.muted, { wght: 400, tracking: 0.12 }));
-
-  return wrapSvg(W, H, "10 支实拍案例 — 5 套独立系统与 1 套工程工具链", p.join(""));
-}
-
-// ---------------------------------------------------------------------------
-// ACT III: Borderless Editorial Navigation Links (Zero Box Soup!)
-// Only the single primary portal carries an anchor pill; secondary links float
-// completely unboxed on transparent ground with quiet editorial rhythm.
+// Borderless Editorial Navigation Links (Zero Box Soup!)
 // ---------------------------------------------------------------------------
 
 const LINKS = [
   { id: "site", label: "notes.exonflow.com ↗", primary: true },
+  { id: "reel", label: "/  实拍展厅", primary: false },
   { id: "llms", label: "/  AI 档案 /llms", primary: false },
-  { id: "reeyo", label: "/  REEYO SaaS", primary: false },
-  { id: "miutenn", label: "/  Miutenn Growth", primary: false },
+  { id: "reeyo", label: "/  REEYO", primary: false },
+  { id: "miutenn", label: "/  Miutenn", primary: false },
   { id: "mail", label: "/  suplin00001@gmail.com", primary: false },
 ];
 
@@ -911,7 +870,7 @@ function buildLink(spec, t) {
   const isMonoOnly = /^[A-Za-z0-9.@/ ↗-]+$/.test(spec.label);
   const fontKey = isMonoOnly ? "mono" : "cjk";
   const fontSize = isMonoOnly ? 12 : 12.5;
-  const tracking = isMonoOnly ? 0.45 : 0.25;
+  const tracking = isMonoOnly ? 0.4 : 0.25;
   const wght = spec.primary ? 600 : 500;
 
   if (spec.primary) {
@@ -927,13 +886,12 @@ function buildLink(spec, t) {
     return wrapSvg(W, H, spec.label, p.join(""));
   }
 
-  // Borderless transparent typographic link — slash subtly muted, label crisp
   const slash = "/  ";
   const rest = spec.label.slice(slash.length);
   const slashW = measure(slash, "mono", 12, 400, 0.3);
   const restW = measure(rest, fontKey, fontSize, wght, tracking);
-  const padL = 6;
-  const padR = 8;
+  const padL = 5;
+  const padR = 6;
   const W = Math.ceil(padL + slashW + restW + padR);
 
   const p = [
@@ -944,14 +902,13 @@ function buildLink(spec, t) {
 }
 
 // ---------------------------------------------------------------------------
-// Generate All Assets & Clean Stale Legacy Files
+// Generate All Assets & Clean Stale Files
 // ---------------------------------------------------------------------------
 
 fs.mkdirSync(OUT_DIR, { recursive: true });
 
-// Remove legacy boxed plate/chip/gallery SVGs so assets/ stays spotless
 for (const f of fs.readdirSync(OUT_DIR)) {
-  if (/^(gallery|plate-|chip-).*\.svg$/.test(f)) {
+  if (/^(gallery|hero|plate-|chip-|metric-).*\.svg$/.test(f)) {
     fs.unlinkSync(path.join(OUT_DIR, f));
   }
 }
@@ -971,16 +928,13 @@ function emit(filename, svg) {
 }
 
 for (const [name, theme] of Object.entries(THEMES)) {
-  emit(`hero-${name}.svg`, buildHero(theme));
-  emit(`metric-01-${name}.svg`, buildMetric01(theme));
-  emit(`metric-02-${name}.svg`, buildMetric02(theme));
-  emit(`metric-03-${name}.svg`, buildMetric03(theme));
+  emit(`poster-${name}.svg`, buildPoster(theme));
   for (const link of LINKS) {
     emit(`link-${link.id}-${name}.svg`, buildLink(link, theme));
   }
 }
 
-console.log(`Generated ${manifest.length} borderless SVGs in ${OUT_DIR}:`);
+console.log(`Generated ${manifest.length} editorial poster & link SVGs in ${OUT_DIR}:`);
 for (const m of manifest) {
   console.log(`  [ok] ${m.filename.padEnd(26)} ${m.kb} KB`);
 }
