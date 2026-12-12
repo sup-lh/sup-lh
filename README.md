@@ -7,9 +7,9 @@
 </a>
 
 <p align="center">
-  <a href="https://notes.exonflow.com/note/fde-engine"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/plate-01-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/plate-01-light.svg"><img alt="01 · FDE Engine — 142 家企业" src="./assets/plate-01-light.svg" width="32.4%"></picture></a>&nbsp;
-  <a href="https://notes.exonflow.com/note/smart-nib-matrix"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/plate-02-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/plate-02-light.svg"><img alt="02 · AI SaaS Matrix — 05 站商用矩阵" src="./assets/plate-02-light.svg" width="32.4%"></picture></a>&nbsp;
-  <a href="https://notes.exonflow.com/reel"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/plate-03-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/plate-03-light.svg"><img alt="03 · Systems &amp; Reel — 10 支实拍案例" src="./assets/plate-03-light.svg" width="32.4%"></picture></a>
+  <a href="https://notes.exonflow.com/note/fde-engine"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/plate-01-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/plate-01-light.svg"><img alt="142 家企业" src="./assets/plate-01-light.svg" width="32.4%"></picture></a>&nbsp;
+  <a href="https://notes.exonflow.com/note/smart-nib-matrix"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/plate-02-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/plate-02-light.svg"><img alt="05 站商用矩阵" src="./assets/plate-02-light.svg" width="32.4%"></picture></a>&nbsp;
+  <a href="https://notes.exonflow.com/reel"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/plate-03-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/plate-03-light.svg"><img alt="10 支实拍案例" src="./assets/plate-03-light.svg" width="32.4%"></picture></a>
 </p>
 
 <p align="left">
@@ -22,7 +22,7 @@
 
 <br>
 
-### Selected Engineering · 开源工程与系统手册
+### 开源工程与系统手册
 
 | No. | Project | Architectural Focus | Stack |
 | :---: | :--- | :--- | :--- |
@@ -33,7 +33,7 @@
 | `05` | [**salesup**](https://github.com/sup-lh/salesup) | 销售新人培养、陪练与全链路复盘系统 | `React · NestJS` |
 
 <details>
-<summary><strong>Visual Craft &amp; Motion Archive · 视觉秩序与微交互实验库（7 项开源研究）</strong></summary>
+<summary><strong>视觉秩序与微交互实验库（7 项开源研究）</strong></summary>
 <br>
 
 | No. | Study | Focus |
